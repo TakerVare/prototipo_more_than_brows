@@ -8,7 +8,7 @@
 #              y tests de los scripts (backend y frontend son sinónimos de all: el tema es uno)
 #   e2e        WordPress real en Docker (docker-compose.yml): instala, activa el tema, crea las
 #              páginas y comprueba que cada una responde 200 sin avisos de PHP. Necesita Docker; sin
-#              tema todavía (falta style.css), se salta.
+#              tema todavía (falta style.css o templates/index.html), se salta.
 #   --offline  sin npm ci (dependencias ya restauradas: contenedor de la fábrica sin red)
 #
 # Logs completos en .verify-logs/<paso>.log (VERIFY_LOG_DIR para cambiar la carpeta).
@@ -84,8 +84,8 @@ case "$target" in
     step tests npm test
     ;;
   e2e)
-    if [[ ! -f "$TEMA/style.css" ]]; then
-      echo "OMITIDO e2e: el tema todavía no tiene style.css"
+    if [[ ! -f "$TEMA/style.css" || ! -f "$TEMA/templates/index.html" ]]; then
+      echo "OMITIDO e2e: el tema todavía no se puede activar (le falta style.css o templates/index.html)"
       exit 0
     fi
     step render bash scripts/render.sh

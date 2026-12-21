@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   URL_RESERVA, bloques, cabeceraPatron, deTipo, existe, expandir, ficheroDePatron, ficheros, leer,
-  marcado, titulos, todos,
+  marcado, themeJson, titulos, todos,
 } from './lib/tema.mjs';
 
 const MARCADO = [...ficheros('templates'), ...ficheros('parts'), ...ficheros('patterns')]
@@ -113,4 +113,29 @@ test('las utilidades de los tests ven el tema tal como está (sin bloques suelto
       assert.ok(b.blockName === null || /^[a-z0-9-]+\/[a-z0-9-]+$/.test(b.blockName), `${f}: ${b.blockName}`);
     }
   }
+});
+
+test('theme.json: los estilos usan referencias válidas y cada propiedad va en su grupo', { skip: !existe('theme.json') }, () => {
+  // WordPress no resuelve un slug suelto («md») en `styles`: lo copia tal cual al CSS, que el
+  // navegador descarta. Y una propiedad fuera de su grupo (textDecoration bajo color) se ignora.
+  const grupos = {
+    typography: ['fontFamily', 'fontSize', 'fontStyle', 'fontWeight', 'letterSpacing', 'lineHeight', 'textDecoration', 'textTransform'],
+    color: ['text', 'background', 'gradient'],
+  };
+  const deGrupo = Object.fromEntries(Object.entries(grupos).flatMap(([g, ps]) => ps.map((p) => [p, g])));
+  const errores = [];
+  const visitar = (o, ruta) => {
+    if (o === null || typeof o !== 'object') return;
+    for (const [k, v] of Object.entries(o)) {
+      const aqui = `${ruta}.${k}`;
+      const padre = ruta.split('.').pop();
+      if (deGrupo[k] && padre !== deGrupo[k] && typeof v !== 'object') errores.push(`${aqui}: va bajo «${deGrupo[k]}»`);
+      if (typeof v === 'string' && /\.spacing(\.|$)/.test(ruta) && !/^(var\(|var:|0$)/.test(v)) {
+        errores.push(`${aqui} = «${v}»: usa var:preset|spacing|… o var(--wp--preset--spacing--…)`);
+      }
+      visitar(v, aqui);
+    }
+  };
+  visitar(themeJson().styles ?? {}, 'styles');
+  assert.deepEqual(errores, []);
 });

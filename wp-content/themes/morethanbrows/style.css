@@ -1,0 +1,61 @@
+/*
+Theme Name: More Than Brows
+Theme URI: https://morethanbrows.es
+Author: More Than Brows
+Description: Tema de bloques de la web de More Than Brows, estudio de diseño de cejas en Zaragoza. Solo usa los valores de theme.json (paleta, Georgia, espaciado y medidas propias).
+Requires at least: 7.0
+Tested up to: 7.2
+Requires PHP: 8.2
+Version: 0.1.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: morethanbrows
+*/
+
+/* Zona táctil mínima para botones y enlaces del menú (guía de la casa). */
+.wp-element-button,
+.wp-block-navigation-item__content,
+.wp-block-navigation__responsive-container-open {
+  min-height: var(--wp--custom--touch);
+}
+
+.wp-element-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Foco visible para teclados: un trazo del color de contraste. */
+:where(a, button, summary, .wp-element-button):focus-visible {
+  outline: var(--wp--custom--line) solid var(--wp--preset--color--contrast);
+  outline-offset: var(--wp--custom--focus-offset);
+}
+
+/* Enlaces del menú: sin subrayado en reposo, subrayados al pasar o al recibir el foco. */
+.wp-block-navigation-item__content,
+.wp-block-navigation__responsive-container-open,
+.wp-block-navigation__responsive-container-close {
+  text-decoration: none;
+}
+
+.wp-block-navigation-item__content:hover,
+.wp-block-navigation-item__content:focus-visible,
+.wp-block-navigation__responsive-container-open:hover {
+  text-decoration: underline;
+  text-underline-offset: var(--wp--custom--underline-offset);
+}
+
+/* Botón de contorno: al pasar se rellena con el contraste y el texto pasa al blanco.
+   La clase is-style-outline está en el contenedor, no en el enlace, así que
+   apuntamos al enlace interno para que el fondo y el texto cambien juntos. */
+.is-style-outline .wp-block-button__link:hover,
+.is-style-outline .wp-block-button__link:focus-visible {
+  background-color: var(--wp--preset--color--contrast) !important;
+  color: var(--wp--preset--color--base) !important;
+}
+
+/* Párrafo «antetítulo»: mayúsculas y apertura de letras, como en la maqueta. */
+.is-style-antetitulo {
+  text-transform: uppercase;
+  letter-spacing: var(--wp--custom--tracking--eyebrow);
+}
