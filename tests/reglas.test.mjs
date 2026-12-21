@@ -1,0 +1,116 @@
+// Reglas comunes a todo el tema (las comprueba cada tarea): marcado de bloques bien formado,
+// patrones y partes que existen, contraste, un solo h1, imágenes con alt, enlace de reserva y
+// nada de terceros cargados sin que la persona lo pida.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  URL_RESERVA, bloques, cabeceraPatron, deTipo, existe, expandir, ficheroDePatron, ficheros, leer,
+  marcado, titulos, todos,
+} from './lib/tema.mjs';
+
+const MARCADO = [...ficheros('templates'), ...ficheros('parts'), ...ficheros('patterns')]
+  .filter((f) => /\.(html|php)$/.test(f));
+const PATRONES = ficheros('patterns').filter((f) => f.endsWith('.php'));
+// Plantillas de página completa: tienen un único h1 (la portada y las de página por slug).
+const PAGINAS = ficheros('templates').filter((f) => /^templates\/(front-page|page-[\w-]+)\.html$/.test(f));
+
+test('el marcado de bloques abre y cierra cada bloque, con atributos JSON válidos', () => {
+  for (const f of MARCADO) {
+    const texto = marcado(f);
+    const pila = [];
+    for (const m of texto.matchAll(/<!--\s+(\/)?wp:([a-z][a-z0-9_-]*\/)?([a-z][a-z0-9_-]*)\s+(\{[\s\S]*?\}\s+)?(\/)?-->/g)) {
+      const [, cierre, ns = 'core/', nombre, json, autocierre] = m;
+      const bloque = ns + nombre;
+      if (json) assert.doesNotThrow(() => JSON.parse(json), `${f}: atributos no válidos en ${bloque}: ${json}`);
+      if (autocierre) continue;
+      if (cierre) assert.equal(pila.pop(), bloque, `${f}: cierre de ${bloque} sin su apertura`);
+      else pila.push(bloque);
+    }
+    assert.deepEqual(pila, [], `${f}: bloques sin cerrar: ${pila.join(', ')}`);
+  }
+});
+
+test('cada patrón tiene cabecera con Title, Slug morethanbrows/… y Categories, y su slug es único', () => {
+  const slugs = new Set();
+  for (const f of PATRONES) {
+    const c = cabeceraPatron(f);
+    assert.ok(c.Title, `${f}: falta Title`);
+    assert.match(c.Slug ?? '', /^morethanbrows\/[a-z0-9-]+$/, `${f}: Slug`);
+    assert.ok(c.Categories, `${f}: falta Categories`);
+    assert.ok(!slugs.has(c.Slug), `${f}: Slug repetido ${c.Slug}`);
+    slugs.add(c.Slug);
+  }
+});
+
+test('los patrones y las partes que se incluyen existen', () => {
+  for (const f of MARCADO) {
+    for (const b of deTipo(bloques(f), 'core/pattern')) {
+      assert.ok(ficheroDePatron(b.attrs.slug), `${f}: incluye el patrón ${b.attrs.slug}, que no existe`);
+    }
+    for (const b of deTipo(bloques(f), 'core/template-part')) {
+      assert.ok(existe(`parts/${b.attrs.slug}.html`), `${f}: incluye la parte ${b.attrs.slug}, que no existe`);
+    }
+  }
+});
+
+test('nada de texto rosa sobre fondo claro (contraste de la guía)', () => {
+  const ROSAS = new Set(['primary', 'secondary', 'accent']);
+  for (const f of MARCADO) {
+    const andar = (lista, fondoOscuro) => {
+      for (const b of lista) {
+        const fondo = b.attrs.backgroundColor;
+        const oscuro = fondo ? fondo === 'contrast' : fondoOscuro;
+        if (ROSAS.has(b.attrs.textColor)) {
+          assert.ok(oscuro, `${f}: ${b.blockName} con texto ${b.attrs.textColor} sobre fondo claro`);
+        }
+        andar(b.innerBlocks, oscuro);
+      }
+    };
+    andar(bloques(f), false);
+  }
+});
+
+test('cada imagen lleva alt (vacío si es decorativa)', () => {
+  for (const f of MARCADO) {
+    for (const m of marcado(f).matchAll(/<img\b[^>]*>/g)) {
+      assert.match(m[0], /\balt=/, `${f}: imagen sin alt: ${m[0]}`);
+    }
+  }
+});
+
+test('las plantillas de página tienen un único h1 y los títulos no saltan niveles', () => {
+  for (const f of PAGINAS) {
+    const t = titulos(expandir(f));
+    assert.equal(t.filter((x) => x.nivel === 1).length, 1, `${f}: debe tener un único h1 (${JSON.stringify(t)})`);
+    assert.equal(t[0]?.nivel, 1, `${f}: el primer título debe ser el h1`);
+    for (let i = 1; i < t.length; i++) {
+      assert.ok(t[i].nivel <= t[i - 1].nivel + 1, `${f}: salto de h${t[i - 1].nivel} a h${t[i].nivel} en «${t[i].texto}»`);
+    }
+  }
+});
+
+test('el enlace de reserva es siempre el de la app', () => {
+  for (const f of MARCADO) {
+    for (const m of marcado(f).matchAll(/https?:\/\/citas\.morethanbrows\.es[^"'\s<]*/g)) {
+      assert.equal(m[0], URL_RESERVA, `${f}: enlace de reserva distinto`);
+    }
+  }
+});
+
+test('ningún tercero se carga sin acción de la persona (iframes, scripts y fuentes externos)', () => {
+  const ficherosTema = ficheros('.').filter((f) => /\.(html|php|css|js)$/.test(f));
+  for (const f of ficherosTema) {
+    const t = leer(f);
+    assert.doesNotMatch(t, /<iframe\b[^>]*\ssrc=/i, `${f}: iframe con src en el marcado`);
+    assert.doesNotMatch(t, /<script\b[^>]*\ssrc=["']?https?:/i, `${f}: script externo`);
+    assert.doesNotMatch(t, /fonts\.(googleapis|gstatic)\.com|@import\s+url\(\s*["']?https?:/i, `${f}: fuente externa`);
+  }
+});
+
+test('las utilidades de los tests ven el tema tal como está (sin bloques sueltos fuera de lugar)', () => {
+  for (const f of MARCADO) {
+    for (const b of todos(bloques(f))) {
+      assert.ok(b.blockName === null || /^[a-z0-9-]+\/[a-z0-9-]+$/.test(b.blockName), `${f}: ${b.blockName}`);
+    }
+  }
+});

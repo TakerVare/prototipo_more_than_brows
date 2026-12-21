@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Foto pendiente">
+  <!-- Hueco de foto provisional: se sustituye por las fotos de More Than Brows. -->
+  <rect width="400" height="500" fill="#F5F5F5"/>
+  <g fill="none" stroke="#666666" stroke-width="2">
+    <rect x="160" y="210" width="80" height="60"/>
+    <circle cx="200" cy="240" r="16"/>
+  </g>
+</svg>
