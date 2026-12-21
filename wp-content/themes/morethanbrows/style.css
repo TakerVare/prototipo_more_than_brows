@@ -111,6 +111,16 @@ Text Domain: morethanbrows
   height: var(--wp--custom--icon);
 }
 
+/* Tarjetas del resumen de servicios de la portada: borde del color de superficie. */
+.mtb-tarjeta {
+  border: var(--wp--custom--line) solid var(--wp--preset--color--surface);
+}
+
+/* La tarjeta destacada lleva el borde rosa (el fondo lo pone el propio bloque). */
+.mtb-tarjeta--destacada {
+  border-color: var(--wp--preset--color--primary);
+}
+
 /* Foto provisional del hero: a todo el ancho de su columna. */
 .mtb-foto,
 .mtb-foto img {
