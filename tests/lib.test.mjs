@@ -10,7 +10,7 @@ const ejemplo = parse(`<!-- wp:group -->
 <!-- /wp:heading -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://citas.morethanbrows.es/reservar">Reserva tu cita</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://masquecitas.morethanbrows.es/reservar">Reserva tu cita</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
@@ -24,5 +24,5 @@ test('todos recorre en profundidad y en orden', () => {
 test('deTipo, texto y enlaces', () => {
   assert.equal(deTipo(ejemplo, 'core/button').length, 1);
   assert.match(texto(ejemplo), /Diseño de cejas Reserva tu cita/);
-  assert.deepEqual(enlaces(ejemplo), ['https://citas.morethanbrows.es/reservar']);
+  assert.deepEqual(enlaces(ejemplo), ['https://masquecitas.morethanbrows.es/reservar']);
 });

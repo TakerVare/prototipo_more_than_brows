@@ -161,3 +161,55 @@ Text Domain: morethanbrows
   border: 0;
   display: block;
 }
+
+/* Página Servicios: línea clara que separa las filas de cada servicio. */
+.mtb-servicio + .mtb-servicio {
+  border-top: var(--wp--custom--line) solid var(--wp--preset--color--surface);
+}
+
+/* «Qué incluye» de la página Servicios: lista sin viñetas con icono de verificación
+   de trazo fino y el hueco de la maqueta entre el icono y el texto. */
+.mtb-servicio .wp-block-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--wp--preset--spacing--xs);
+}
+
+.mtb-servicio .wp-block-list li {
+  display: flex;
+  gap: var(--wp--preset--spacing--sm);
+  align-items: baseline;
+}
+
+.mtb-servicio .wp-block-list li::before {
+  content: '';
+  width: var(--wp--custom--icon-small);
+  height: var(--wp--custom--icon-small);
+  background-color: var(--wp--preset--color--contrast);
+  -webkit-mask: url('assets/icons/verificacion.svg') center / contain no-repeat;
+  mask: url('assets/icons/verificacion.svg') center / contain no-repeat;
+  flex-shrink: 0;
+}
+
+/* Preguntas frecuentes: desplegables nativos, separados por una línea con el blanco base. */
+.wp-block-details {
+  border-bottom: var(--wp--custom--line) solid var(--wp--preset--color--base);
+  padding: var(--wp--preset--spacing--sm) 0;
+}
+
+/* El título del desplegable lleva la medida del texto introductorio y su zona táctil mínima. */
+.wp-block-details summary {
+  font-size: var(--wp--preset--font-size--lead);
+  min-height: var(--wp--custom--touch);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* La respuesta va separada del título, como en la maqueta. */
+.wp-block-details p {
+  padding-top: var(--wp--preset--spacing--sm);
+}

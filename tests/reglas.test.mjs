@@ -168,3 +168,28 @@ test('cada bloque guarda las clases que WordPress deriva de sus atributos (si no
   }
   assert.deepEqual(errores, []);
 });
+
+test('el espaciado entre bloques va solo en el atributo blockGap, nunca como «gap» en línea', () => {
+  // WordPress no guarda blockGap en el HTML: un «gap» en el style deja el bloque no válido en el editor.
+  const errores = [];
+  for (const f of MARCADO) {
+    for (const m of marcado(f).matchAll(/style="([^"]*)"/g)) {
+      if (/(^|;)\s*gap\s*:/.test(m[1])) errores.push(`${f}: style="${m[1]}"`);
+    }
+  }
+  assert.deepEqual(errores, []);
+});
+
+test('un contenedor ancho en vertical usa el layout por defecto, no flex vertical', () => {
+  // El flex vertical no estira a sus hijos: una rejilla dentro se queda sin ancho y se aplasta.
+  const errores = [];
+  for (const f of MARCADO) {
+    for (const g of deTipo(bloques(f), 'core/group')) {
+      const l = g.attrs?.layout;
+      if (g.attrs?.align && l?.type === 'flex' && l.orientation === 'vertical' && l.justifyContent !== 'stretch') {
+        errores.push(`${f}: grupo ${g.attrs.align} con flex vertical`);
+      }
+    }
+  }
+  assert.deepEqual(errores, []);
+});

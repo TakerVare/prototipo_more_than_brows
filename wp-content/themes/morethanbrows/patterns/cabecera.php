@@ -15,7 +15,7 @@
 <figure class="wp-block-image mtb-logo"><a href="/"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo.png' ) ); ?>" alt="<?php esc_attr_e( 'More Than Brows, inicio', 'morethanbrows' ); ?>" /></a></figure>
 <!-- /wp:image -->
 <!-- wp:group {"layout":{"type":"flex","justifyContent":"flex-end","flexWrap":"wrap","verticalAlignment":"center"},"style":{"spacing":{"blockGap":"var:preset|spacing|lg"}}} -->
-<div class="wp-block-group" style="gap:var(--wp--preset--spacing--lg)">
+<div class="wp-block-group">
 <!-- wp:navigation {"overlayMenu":"mobile","hasIcon":false} -->
 <!-- wp:navigation-link {"label":"Servicios","url":"/servicios/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"El método","url":"/el-metodo/","kind":"custom"} /-->
@@ -25,7 +25,7 @@
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://citas.morethanbrows.es/reservar"><?php esc_html_e( 'Reserva tu cita', 'morethanbrows' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://masquecitas.morethanbrows.es/reservar"><?php esc_html_e( 'Reserva tu cita', 'morethanbrows' ); ?></a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->

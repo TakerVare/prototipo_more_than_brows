@@ -27,7 +27,7 @@
 <!-- wp:buttons {"style":{"spacing":{"blockGap":"var:preset|spacing|sm"}}} -->
 <div class="wp-block-buttons">
 <!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://citas.morethanbrows.es/reservar"><?php esc_html_e( 'Reserva tu cita', 'morethanbrows' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://masquecitas.morethanbrows.es/reservar"><?php esc_html_e( 'Reserva tu cita', 'morethanbrows' ); ?></a></div>
 <!-- /wp:button -->
 <!-- wp:button {"className":"is-style-outline"} -->
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/servicios/"><?php esc_html_e( 'Ver servicios', 'morethanbrows' ); ?></a></div>
