@@ -33,9 +33,16 @@ Política de privacidad y Política de cookies.
 
 ## Instagram
 
-Smash Balloon se conecta a la cuenta de Instagram del centro desde el escritorio de WordPress
-(«Instagram Feed» → «Settings» → «Connect»): lo hace More Than Brows con su cuenta. Sin conectar,
-la sección de Instagram enseña un enlace al perfil.
+El tema muestra el feed con el bloque del plugin (`smashballoon/instagram-feed`, feed 1). Hay que
+prepararlo una vez en el escritorio de WordPress, con la cuenta de More Than Brows:
+
+1. «Instagram Feed» → «All Feeds» → «Add New»: conectar la cuenta @morethanbrows.zgz (crea el feed 1).
+2. En el personalizador del feed: 6 publicaciones, 6 columnas (3 en móvil), sin cabecera, sin
+   botón «Load More» ni «Follow».
+3. «Settings» → «Advanced» → «GDPR»: «Yes». Así las imágenes se sirven desde la propia web y no se
+   cargan de Instagram sin consentimiento.
+
+Sin feed conectado, la sección enseña solo el título y el botón al perfil.
 
 ## Licencia
 

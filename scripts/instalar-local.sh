@@ -18,7 +18,8 @@ fi
 set -a; source .env; set +a
 URL="http://localhost:${WP_PORT}"
 
-docker compose up -d --wait db wordpress >/dev/null
+docker compose up -d --wait --quiet-pull db wordpress >/dev/null 2>&1 \
+  || { docker compose up -d --wait db wordpress; exit 1; }
 wp() { docker compose run --rm -T wpcli wp "$@"; }
 
 for _ in $(seq 1 60); do wp core is-installed >/dev/null 2>&1 && break; wp db check >/dev/null 2>&1 && break; sleep 2; done
