@@ -1,2 +1,49 @@
-# prototipo_more_than_brows
-Repositorio para crear los prototipos de la web prototipo_more_than_brows
+# Web de More Than Brows
+
+Tema de bloques de WordPress (Gutenberg) de More Than Brows, estudio de diseño de cejas en
+Zaragoza. La reserva de citas es la app ReservArte (`https://citas.morethanbrows.es/reservar`); la
+web enlaza a ella. Las publicaciones de Instagram se muestran con el plugin **Smash Balloon Social
+Photo Feed** (`instagram-feed`).
+
+- Tema: `wp-content/themes/morethanbrows/`. Diseño aprobado: `docs/diseno/`.
+- Lo implementa la fábrica local de ReservArte por tareas atómicas de ClickUp (lista «Web More Than
+  Brows»); instrucciones del agente en `.claude/agente/AGENTE.md`.
+- Ramas: `develop` (integración, a donde van los PR) y `main` (lo publicado).
+
+## Comprobar
+
+```bash
+npm ci
+scripts/verify.sh all     # PHP, JSON, estilos solo con variables y tests de aceptación
+scripts/verify.sh e2e     # WordPress real en Docker: cada página responde sin avisos
+```
+
+Requisitos: Node 24, PHP 8.2 o superior (CLI) y Docker para `e2e`.
+
+## WordPress local
+
+```bash
+bash scripts/instalar-local.sh     # http://localhost:8080 (WP_PORT para otro puerto)
+docker compose --profile cli down  # parar (añade -v para borrar la base)
+```
+
+Crea `.env` (sin versionar) con claves aleatorias, instala WordPress 7.2, activa el tema, instala
+Smash Balloon y crea las páginas: Inicio (portada), Servicios, El método, Contacto, Aviso legal,
+Política de privacidad y Política de cookies.
+
+## Instagram
+
+El tema muestra el feed con el bloque del plugin (`smashballoon/instagram-feed`, feed 1). Hay que
+prepararlo una vez en el escritorio de WordPress, con la cuenta de More Than Brows:
+
+1. «Instagram Feed» → «All Feeds» → «Add New»: conectar la cuenta @morethanbrows.zgz (crea el feed 1).
+2. En el personalizador del feed: 6 publicaciones, 6 columnas (3 en móvil), sin cabecera, sin
+   botón «Load More» ni «Follow».
+3. «Settings» → «Advanced» → «GDPR»: «Yes». Así las imágenes se sirven desde la propia web y no se
+   cargan de Instagram sin consentimiento.
+
+Sin feed conectado, la sección enseña solo el título y el botón al perfil.
+
+## Licencia
+
+GPL-2.0-or-later, como WordPress. El logo y las fotos son de More Than Brows.
