@@ -24,6 +24,27 @@ function morethanbrows_estilos() {
 add_action( 'wp_enqueue_scripts', 'morethanbrows_estilos' );
 
 /**
+ * Registra el script del mapa, diferido, y solo lo encola en la portada y en la página
+ * de Contacto: son las únicas dos vistas que muestran el mapa.
+ *
+ * @return void
+ */
+function morethanbrows_script_mapa() {
+	wp_register_script(
+		'morethanbrows-mapa',
+		get_theme_file_uri( 'assets/js/mapa.js' ),
+		array(),
+		wp_get_theme()->get( 'Version' ),
+		array( 'strategy' => 'defer' )
+	);
+
+	if ( is_front_page() || is_page( 'contacto' ) ) {
+		wp_enqueue_script( 'morethanbrows-mapa' );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'morethanbrows_script_mapa' );
+
+/**
  * Registra el estilo de párrafo «antetítulo» y la categoría de patrones del tema.
  *
  * @return void
