@@ -59,3 +59,29 @@ Text Domain: morethanbrows
   text-transform: uppercase;
   letter-spacing: var(--wp--custom--tracking--eyebrow);
 }
+
+/* Logo de la casa (cabecera y pie): alto fijo por la variable, ancho proporcional. */
+.mtb-logo img {
+  height: var(--wp--custom--logo-height);
+  width: auto;
+}
+
+/* Logo invertido del pie: el logo es oscuro y el fondo es negro, se vuelve blanco. */
+.mtb-logo-invertido img {
+  filter: invert(1);
+}
+
+/* Cabecera: línea clara que la separa del contenido. */
+.mtb-cabecera {
+  border-bottom: var(--wp--custom--line) solid var(--wp--preset--color--surface);
+}
+
+/* Franja de legales del pie: línea superior en el color de texto suave del pie. */
+.mtb-pie-legal {
+  border-top: var(--wp--custom--line) solid var(--wp--preset--color--text-soft);
+}
+
+/* Enlaces sobre fondo negro: heredan el color del texto (blanco). */
+.has-contrast-background-color a:where(:not(.wp-element-button)) {
+  color: inherit;
+}
