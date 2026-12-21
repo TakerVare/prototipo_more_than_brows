@@ -11,14 +11,14 @@
 <div class="wp-block-group alignwide">
 <!-- wp:group {"className":"mtb-servicio","layout":{"type":"default"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xl"}}}} -->
 <div class="wp-block-group mtb-servicio" style="padding-top:var(--wp--preset--spacing--xl);padding-bottom:var(--wp--preset--spacing--xl)">
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"var:preset|spacing|xl"}}}} -->
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|xl","left":"var:preset|spacing|xl"}}}} -->
 <div class="wp-block-columns">
-<!-- wp:column {"width":"33.33%"} -->
-<div class="wp-block-column" style="flex-basis: 33.33%">
+<!-- wp:column {"width":"37.5%"} -->
+<div class="wp-block-column" style="flex-basis: 37.5%">
 <!-- wp:group {"layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"var:preset|spacing|sm"}}} -->
 <div class="wp-block-group">
-<!-- wp:paragraph {"fontSize":"small","textColor":"text-muted"} -->
-<p class="has-text-muted-color has-text-color has-small-font-size"><?php esc_html_e( '01', 'morethanbrows' ); ?></p>
+<!-- wp:paragraph {"className":"mtb-numero","fontSize":"title-medium","textColor":"text-muted"} -->
+<p class="mtb-numero has-text-muted-color has-text-color has-title-medium-font-size"><?php esc_html_e( '01', 'morethanbrows' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"level":2} -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Consulta inicial', 'morethanbrows' ); ?></h2>
@@ -27,8 +27,8 @@
 <!-- /wp:group -->
 </div>
 <!-- /wp:column -->
-<!-- wp:column {"width":"66.66%"} -->
-<div class="wp-block-column" style="flex-basis: 66.66%">
+<!-- wp:column {"width":"62.5%"} -->
+<div class="wp-block-column" style="flex-basis: 62.5%">
 <!-- wp:group {"layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"var:preset|spacing|md"}}} -->
 <div class="wp-block-group">
 <!-- wp:paragraph {"fontSize":"lead","textColor":"text-soft"} -->
@@ -49,8 +49,8 @@
 <!-- /wp:list -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://masquecitas.morethanbrows.es/reservar"><?php esc_html_e( 'Reserva este servicio', 'morethanbrows' ); ?></a></div>
+<!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://masquecitas.morethanbrows.es/reservar"><?php esc_html_e( 'Reserva este servicio', 'morethanbrows' ); ?></a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -64,14 +64,14 @@
 <!-- /wp:group -->
 <!-- wp:group {"className":"mtb-servicio","layout":{"type":"default"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xl"}}}} -->
 <div class="wp-block-group mtb-servicio" style="padding-top:var(--wp--preset--spacing--xl);padding-bottom:var(--wp--preset--spacing--xl)">
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"var:preset|spacing|xl"}}}} -->
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|xl","left":"var:preset|spacing|xl"}}}} -->
 <div class="wp-block-columns">
-<!-- wp:column {"width":"33.33%"} -->
-<div class="wp-block-column" style="flex-basis: 33.33%">
+<!-- wp:column {"width":"37.5%"} -->
+<div class="wp-block-column" style="flex-basis: 37.5%">
 <!-- wp:group {"layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"var:preset|spacing|sm"}}} -->
 <div class="wp-block-group">
-<!-- wp:paragraph {"fontSize":"small","textColor":"text-muted"} -->
-<p class="has-text-muted-color has-text-color has-small-font-size"><?php esc_html_e( '02', 'morethanbrows' ); ?></p>
+<!-- wp:paragraph {"className":"mtb-numero","fontSize":"title-medium","textColor":"text-muted"} -->
+<p class="mtb-numero has-text-muted-color has-text-color has-title-medium-font-size"><?php esc_html_e( '02', 'morethanbrows' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"level":2} -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Diseño de cejas personalizado', 'morethanbrows' ); ?></h2>
@@ -80,8 +80,8 @@
 <!-- /wp:group -->
 </div>
 <!-- /wp:column -->
-<!-- wp:column {"width":"66.66%"} -->
-<div class="wp-block-column" style="flex-basis: 66.66%">
+<!-- wp:column {"width":"62.5%"} -->
+<div class="wp-block-column" style="flex-basis: 62.5%">
 <!-- wp:group {"layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"var:preset|spacing|md"}}} -->
 <div class="wp-block-group">
 <!-- wp:paragraph {"fontSize":"lead","textColor":"text-soft"} -->
@@ -102,8 +102,8 @@
 <!-- /wp:list -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://masquecitas.morethanbrows.es/reservar"><?php esc_html_e( 'Reserva este servicio', 'morethanbrows' ); ?></a></div>
+<!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://masquecitas.morethanbrows.es/reservar"><?php esc_html_e( 'Reserva este servicio', 'morethanbrows' ); ?></a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -117,14 +117,14 @@
 <!-- /wp:group -->
 <!-- wp:group {"className":"mtb-servicio","layout":{"type":"default"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xl"}}}} -->
 <div class="wp-block-group mtb-servicio" style="padding-top:var(--wp--preset--spacing--xl);padding-bottom:var(--wp--preset--spacing--xl)">
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"var:preset|spacing|xl"}}}} -->
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|xl","left":"var:preset|spacing|xl"}}}} -->
 <div class="wp-block-columns">
-<!-- wp:column {"width":"33.33%"} -->
-<div class="wp-block-column" style="flex-basis: 33.33%">
+<!-- wp:column {"width":"37.5%"} -->
+<div class="wp-block-column" style="flex-basis: 37.5%">
 <!-- wp:group {"layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"var:preset|spacing|sm"}}} -->
 <div class="wp-block-group">
-<!-- wp:paragraph {"fontSize":"small","textColor":"text-muted"} -->
-<p class="has-text-muted-color has-text-color has-small-font-size"><?php esc_html_e( '03', 'morethanbrows' ); ?></p>
+<!-- wp:paragraph {"className":"mtb-numero","fontSize":"title-medium","textColor":"text-muted"} -->
+<p class="mtb-numero has-text-muted-color has-text-color has-title-medium-font-size"><?php esc_html_e( '03', 'morethanbrows' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"level":2} -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Mantenimiento mensual', 'morethanbrows' ); ?></h2>
@@ -133,8 +133,8 @@
 <!-- /wp:group -->
 </div>
 <!-- /wp:column -->
-<!-- wp:column {"width":"66.66%"} -->
-<div class="wp-block-column" style="flex-basis: 66.66%">
+<!-- wp:column {"width":"62.5%"} -->
+<div class="wp-block-column" style="flex-basis: 62.5%">
 <!-- wp:group {"layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"var:preset|spacing|md"}}} -->
 <div class="wp-block-group">
 <!-- wp:paragraph {"fontSize":"lead","textColor":"text-soft"} -->
@@ -155,8 +155,8 @@
 <!-- /wp:list -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://masquecitas.morethanbrows.es/reservar"><?php esc_html_e( 'Reserva este servicio', 'morethanbrows' ); ?></a></div>
+<!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://masquecitas.morethanbrows.es/reservar"><?php esc_html_e( 'Reserva este servicio', 'morethanbrows' ); ?></a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->

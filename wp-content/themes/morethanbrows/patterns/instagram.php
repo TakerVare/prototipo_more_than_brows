@@ -9,7 +9,7 @@
 <section id="instagram" class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)">
 <!-- wp:group {"align":"wide","layout":{"type":"default"},"style":{"spacing":{"blockGap":"var:preset|spacing|lg"}}} -->
 <div class="wp-block-group alignwide">
-<!-- wp:group {"layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"},"style":{"spacing":{"blockGap":"var:preset|spacing|md"}}} -->
+<!-- wp:group {"layout":{"type":"flex","justifyContent":"space-between","verticalAlignment":"bottom","flexWrap":"wrap"},"style":{"spacing":{"blockGap":"var:preset|spacing|md"}}} -->
 <div class="wp-block-group">
 <!-- wp:group {"layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"var:preset|spacing|sm"}}} -->
 <div class="wp-block-group">
@@ -21,8 +21,8 @@
 <!-- /wp:heading -->
 </div>
 <!-- /wp:group -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
+<!-- wp:buttons {"className":"mtb-boton-instagram"} -->
+<div class="wp-block-buttons mtb-boton-instagram">
 <!-- wp:button {"className":"is-style-outline"} -->
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://www.instagram.com/morethanbrows.zgz/"><?php esc_html_e( '@morethanbrows.zgz', 'morethanbrows' ); ?></a></div>
 <!-- /wp:button -->

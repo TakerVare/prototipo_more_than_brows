@@ -31,6 +31,15 @@ Crea `.env` (sin versionar) con claves aleatorias, instala WordPress 7.2, activa
 Smash Balloon y crea las páginas: Inicio (portada), Servicios, El método, Contacto, Aviso legal,
 Política de privacidad y Política de cookies.
 
+## Publicar
+
+`bash scripts/publicar.sh` sube a https://morethanbrows.es el tema de `origin/develop` y comprueba que
+cada página sale completa. Fusionar no publica. El servidor es una instancia de Lightsail (París) y
+hace falta su clave SSH.
+
+Los botones de reserva muestran «Funcionalidad en construcción» (`assets/js/reserva.js`) hasta que la
+aplicación de reservas esté en producción.
+
 ## Instagram
 
 El tema muestra el feed con el bloque del plugin (`smashballoon/instagram-feed`, feed 1). Hay que

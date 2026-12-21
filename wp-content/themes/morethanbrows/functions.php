@@ -45,6 +45,38 @@ function morethanbrows_script_mapa() {
 add_action( 'wp_enqueue_scripts', 'morethanbrows_script_mapa' );
 
 /**
+ * Encola el script que abre el aviso «en construcción» al pulsar un enlace de reserva.
+ * Provisional: se retira cuando la aplicación de reservas esté en producción.
+ *
+ * @return void
+ */
+function morethanbrows_script_reserva() {
+	wp_enqueue_script(
+		'morethanbrows-reserva',
+		get_theme_file_uri( 'assets/js/reserva.js' ),
+		array(),
+		wp_get_theme()->get( 'Version' ),
+		array( 'strategy' => 'defer' )
+	);
+}
+add_action( 'wp_enqueue_scripts', 'morethanbrows_script_reserva' );
+
+/**
+ * Pinta, al final de cada página, la ventana que abre el script de reserva.
+ *
+ * @return void
+ */
+function morethanbrows_aviso_reserva() {
+	?>
+	<dialog id="mtb-aviso-reserva" class="mtb-aviso" aria-labelledby="mtb-aviso-reserva-texto">
+		<p id="mtb-aviso-reserva-texto" class="mtb-aviso__texto"><?php esc_html_e( 'Funcionalidad en construcción', 'morethanbrows' ); ?></p>
+		<form method="dialog"><button class="wp-element-button"><?php esc_html_e( 'Cerrar', 'morethanbrows' ); ?></button></form>
+	</dialog>
+	<?php
+}
+add_action( 'wp_footer', 'morethanbrows_aviso_reserva' );
+
+/**
  * Registra el estilo de párrafo «antetítulo» y la categoría de patrones del tema.
  *
  * @return void

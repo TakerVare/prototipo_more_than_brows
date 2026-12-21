@@ -11,7 +11,7 @@
 <div class="wp-block-group alignfull has-contrast-background-color has-base-color has-background has-text-color" style="padding-top:var(--wp--preset--spacing--xl);padding-right:var(--wp--preset--spacing--md);padding-bottom:var(--wp--preset--spacing--lg);padding-left:var(--wp--preset--spacing--md)">
 <!-- wp:group {"align":"wide","layout":{"type":"default"},"style":{"spacing":{"blockGap":"var:preset|spacing|lg"}}} -->
 <div class="wp-block-group alignwide">
-<!-- wp:group {"layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"},"style":{"spacing":{"blockGap":"var:preset|spacing|lg"}}} -->
+<!-- wp:group {"layout":{"type":"flex","justifyContent":"space-between","verticalAlignment":"top","flexWrap":"wrap"},"style":{"spacing":{"blockGap":"var:preset|spacing|lg"}}} -->
 <div class="wp-block-group">
 <!-- wp:group {"layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"var:preset|spacing|sm"}}} -->
 <div class="wp-block-group">
@@ -23,11 +23,11 @@
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:navigation {"overlayMenu":"never","hasIcon":false,"fontSize":"small"} -->
+<!-- wp:navigation {"overlayMenu":"never","hasIcon":false,"className":"mtb-pie-menu","fontSize":"small"} -->
 <!-- wp:navigation-link {"label":"Servicios","url":"/servicios/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"El método","url":"/el-metodo/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Contacto","url":"/contacto/","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Reserva tu cita","url":"https://masquecitas.morethanbrows.es/reservar","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"Reserva tu cita","url":"https://masquecitas.morethanbrows.es/reservar","kind":"custom","className":"mtb-pie-reserva"} /-->
 <!-- /wp:navigation -->
 </div>
 <!-- /wp:group -->

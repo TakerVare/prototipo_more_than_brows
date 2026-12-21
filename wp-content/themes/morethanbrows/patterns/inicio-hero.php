@@ -9,7 +9,7 @@
 <section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--xxl);padding-bottom:var(--wp--preset--spacing--section)">
 <!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
-<!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|xxl"}}}} -->
+<!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|xxl","left":"var:preset|spacing|xxl"}}}} -->
 <div class="wp-block-columns are-vertically-aligned-center">
 <!-- wp:column {"verticalAlignment":"center","width":"50%"} -->
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis: 50%">
@@ -40,8 +40,8 @@
 <!-- /wp:column -->
 <!-- wp:column {"verticalAlignment":"center","width":"50%"} -->
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis: 50%">
-<!-- wp:image {"aspectRatio":"4/5","className":"mtb-foto","scale":"cover"} -->
-<figure class="wp-block-image mtb-foto"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/foto-pendiente.svg' ) ); ?>" alt="<?php esc_attr_e( 'Foto pendiente: el estudio o un diseño de cejas', 'morethanbrows' ); ?>" style="aspect-ratio:4/5;object-fit:cover" /></figure>
+<!-- wp:image {"aspectRatio":"4/5","className":"mtb-foto mtb-foto--hero","scale":"cover"} -->
+<figure class="wp-block-image mtb-foto mtb-foto--hero"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/foto-pendiente.svg' ) ); ?>" alt="<?php esc_attr_e( 'Foto pendiente: el estudio o un diseño de cejas', 'morethanbrows' ); ?>" style="aspect-ratio:4/5;object-fit:cover" /></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->

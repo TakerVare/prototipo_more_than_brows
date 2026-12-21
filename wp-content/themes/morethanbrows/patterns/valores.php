@@ -5,8 +5,8 @@
  * Categories: morethanbrows
  */
 ?>
-<!-- wp:group {"tagName":"section","align":"full","ariaLabel":"Por qué More Than Brows","style":{"spacing":{"padding":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xl"}}},"layout":{"type":"constrained"}} -->
-<section aria-label="Por qué More Than Brows" class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--xl);padding-bottom:var(--wp--preset--spacing--xl)">
+<!-- wp:group {"tagName":"section","align":"full","className":"mtb-lineas","ariaLabel":"Por qué More Than Brows","style":{"spacing":{"padding":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xl"}}},"layout":{"type":"constrained"}} -->
+<section aria-label="Por qué More Than Brows" class="wp-block-group alignfull mtb-lineas" style="padding-top:var(--wp--preset--spacing--xl);padding-bottom:var(--wp--preset--spacing--xl)">
 <!-- wp:group {"align":"wide","layout":{"type":"grid","minimumColumnWidth":"var(--wp--custom--column--sm)"},"style":{"spacing":{"blockGap":"var:preset|spacing|lg"}}} -->
 <div class="wp-block-group alignwide">
 <!-- wp:group {"className":"mtb-valor","layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"var:preset|spacing|sm"}}} -->

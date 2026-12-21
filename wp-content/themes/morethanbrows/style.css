@@ -6,7 +6,7 @@ Description: Tema de bloques de la web de More Than Brows, estudio de diseño de
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.2
-Version: 0.1.0
+Version: 1.0.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: morethanbrows
@@ -162,9 +162,9 @@ Text Domain: morethanbrows
   display: block;
 }
 
-/* Página Servicios: línea clara que separa las filas de cada servicio. */
-.mtb-servicio + .mtb-servicio {
-  border-top: var(--wp--custom--line) solid var(--wp--preset--color--surface);
+/* Página Servicios: línea rosa sobre la fila de cada servicio. */
+.mtb-servicio {
+  border-top: var(--wp--custom--line) solid var(--wp--preset--color--primary);
 }
 
 /* «Qué incluye» de la página Servicios: lista sin viñetas con icono de verificación
@@ -197,7 +197,8 @@ Text Domain: morethanbrows
 /* Preguntas frecuentes: desplegables nativos, separados por una línea con el blanco base. */
 .wp-block-details {
   border-bottom: var(--wp--custom--line) solid var(--wp--preset--color--base);
-  padding: var(--wp--preset--spacing--sm) 0;
+  margin-block: 0;
+  padding: var(--wp--preset--spacing--md) 0;
 }
 
 /* El título del desplegable lleva la medida del texto introductorio y su zona táctil mínima. */
@@ -211,5 +212,202 @@ Text Domain: morethanbrows
 
 /* La respuesta va separada del título, como en la maqueta. */
 .wp-block-details p {
+  margin-block: 0;
   padding-top: var(--wp--preset--spacing--sm);
+}
+
+/* Las secciones de cada página van pegadas, sin franjas blancas entre fondos: el aire lo pone el
+   relleno de cada una. */
+.wp-site-blocks > *,
+main > section.wp-block-group,
+.wp-block-group.mtb-servicio,
+.wp-block-heading.screen-reader-text + .wp-block-group {
+  margin-block: 0;
+}
+
+/* Líneas claras que separan una sección de sus vecinas. */
+.mtb-lineas,
+.mtb-linea-superior {
+  border-top: var(--wp--custom--line) solid var(--wp--preset--color--surface);
+}
+
+.mtb-lineas {
+  border-bottom: var(--wp--custom--line) solid var(--wp--preset--color--surface);
+}
+
+/* Foto del hero: bloque rosa que asoma por detrás, abajo a la izquierda. */
+.mtb-foto--hero {
+  position: relative;
+  box-sizing: border-box;
+  padding: 0 0 var(--wp--preset--spacing--md) var(--wp--preset--spacing--md);
+}
+
+.mtb-foto--hero::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 70%;
+  height: 70%;
+  background-color: var(--wp--preset--color--secondary);
+}
+
+.mtb-foto--hero img {
+  position: relative;
+  display: block;
+}
+
+/* Números grandes de los servicios y de los pasos del método. */
+.mtb-numero {
+  line-height: var(--wp--custom--line-height--tight);
+}
+
+/* Pasos del método en la portada: número grande a la izquierda y texto alineado con él. */
+.mtb-pasos {
+  --mtb-sangria: calc(var(--wp--preset--spacing--lg) + var(--wp--preset--spacing--md));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+  color: var(--wp--preset--color--text-soft);
+}
+
+.mtb-pasos li {
+  counter-increment: paso;
+  padding-left: var(--mtb-sangria);
+}
+
+.mtb-pasos li + li {
+  margin-top: var(--wp--preset--spacing--md);
+}
+
+.mtb-pasos li::before {
+  content: counter(paso);
+  display: inline-block;
+  width: var(--mtb-sangria);
+  margin-left: calc(-1 * var(--mtb-sangria));
+  font-size: var(--wp--preset--font-size--title-small);
+  line-height: 1;
+  color: var(--wp--preset--color--contrast);
+}
+
+.mtb-pasos strong {
+  font-weight: 400;
+  color: var(--wp--preset--color--contrast);
+}
+
+/* Paso con la foto a la derecha: en el código va primero, así que al apilarse en móvil la foto
+   queda siempre antes que su texto; con dos columnas, se invierte el sentido de la fila. */
+.wp-block-columns.mtb-paso-invertido {
+  flex-direction: row-reverse;
+}
+
+/* Datos del centro: la etiqueta ocupa lo justo y el dato, el resto. */
+.wp-block-group.mtb-datos {
+  grid-template-columns: max-content 1fr;
+}
+
+/* Icono de Instagram en el botón del perfil y del mapa en su hueco: del color del texto. */
+.mtb-boton-instagram .wp-block-button__link {
+  gap: var(--wp--preset--spacing--xs);
+}
+
+.mtb-boton-instagram .wp-block-button__link::before,
+.mtb-mapa:not(.mtb-mapa--abierto)::before {
+  content: '';
+  flex-shrink: 0;
+  background-color: currentColor;
+}
+
+.mtb-boton-instagram .wp-block-button__link::before {
+  width: var(--wp--custom--icon-small);
+  height: var(--wp--custom--icon-small);
+  -webkit-mask: url('assets/icons/instagram.svg') center / contain no-repeat;
+  mask: url('assets/icons/instagram.svg') center / contain no-repeat;
+}
+
+.mtb-mapa:not(.mtb-mapa--abierto)::before {
+  width: var(--wp--custom--icon);
+  height: var(--wp--custom--icon);
+  -webkit-mask: url('assets/icons/mapa.svg') center / contain no-repeat;
+  mask: url('assets/icons/mapa.svg') center / contain no-repeat;
+}
+
+.mtb-mapa__aviso {
+  margin: 0;
+}
+
+/* Botón de la banda de reserva: más grande y con borde, para que destaque sobre el rosa. */
+.mtb-boton-destacado .wp-block-button__link {
+  border: var(--wp--custom--line) solid var(--wp--preset--color--contrast);
+  font-size: var(--wp--preset--font-size--lead);
+}
+
+/* Tarjetas de Contacto: se puede pulsar toda la tarjeta, no solo el título. */
+.mtb-tarjeta--enlace {
+  position: relative;
+}
+
+.mtb-tarjeta--enlace a {
+  text-decoration: none;
+}
+
+.mtb-tarjeta--enlace a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.mtb-tarjeta--enlace:hover a {
+  text-decoration: underline;
+  text-underline-offset: var(--wp--custom--underline-offset);
+}
+
+.mtb-tarjeta--reserva {
+  border-color: var(--wp--preset--color--primary);
+}
+
+/* Botón «Menú» del móvil: con borde, como en la maqueta. */
+.wp-block-navigation__responsive-container-open {
+  border: var(--wp--custom--line) solid var(--wp--preset--color--contrast);
+  padding: var(--wp--preset--spacing--xs) var(--wp--preset--spacing--sm);
+}
+
+/* Menú del pie: enlaces subrayados y la reserva en rosa (sobre negro, con contraste de sobra). */
+.mtb-pie-menu .wp-block-navigation-item__content {
+  text-decoration: underline;
+}
+
+.mtb-pie-menu .mtb-pie-reserva .wp-block-navigation-item__content {
+  color: var(--wp--preset--color--primary);
+}
+
+/* El botón de la cabecera es más estrecho que los demás. */
+.mtb-cabecera .wp-element-button {
+  padding-inline: var(--wp--preset--spacing--md);
+}
+
+/* Aviso «en construcción» de los botones de reserva (assets/js/reserva.js). */
+.mtb-aviso {
+  max-width: var(--wp--custom--measure);
+  box-sizing: border-box;
+  padding: var(--wp--preset--spacing--xl);
+  border: var(--wp--custom--line) solid var(--wp--preset--color--primary);
+  background-color: var(--wp--preset--color--base);
+  color: var(--wp--preset--color--contrast);
+  text-align: center;
+}
+
+.mtb-aviso::backdrop {
+  background-color: color-mix(in srgb, var(--wp--preset--color--contrast) 60%, transparent);
+}
+
+.mtb-aviso__texto {
+  margin: 0 0 var(--wp--preset--spacing--lg);
+  font-size: var(--wp--preset--font-size--title-small);
+  line-height: var(--wp--custom--line-height--tight);
+}
+
+.mtb-aviso .wp-element-button {
+  cursor: pointer;
 }
