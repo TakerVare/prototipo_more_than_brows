@@ -8,7 +8,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 WEB=https://morethanbrows.es
-SSH=(ssh -i "${MTB_CLAVE_SSH:-$HOME/.ssh/lightsail-mtb-paris.pem}" admin@morethanbrows.es)
+# Por la IP fija: es el nombre con el que queda guardada la identidad del servidor en known_hosts.
+SSH=(ssh -i "${MTB_CLAVE_SSH:-$HOME/.ssh/lightsail-mtb-paris.pem}" admin@13.39.212.45)
 
 git fetch -q origin develop
 echo "Publico $(git log -1 --format='%h %s' origin/develop)"
