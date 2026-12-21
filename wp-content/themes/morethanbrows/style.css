@@ -98,3 +98,33 @@ Text Domain: morethanbrows
 .has-contrast-background-color a:where(:not(.wp-element-button)) {
   color: inherit;
 }
+
+/* Hueco del mapa (portada y Contacto): no carga nada de Google hasta que se
+   pulsa «Ver el mapa». */
+.mtb-mapa {
+  min-height: var(--wp--custom--map-min-height);
+  background-color: var(--wp--preset--color--surface);
+  color: var(--wp--preset--color--text-muted);
+  font-size: var(--wp--preset--font-size--small);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wp--preset--spacing--sm);
+  padding: var(--wp--preset--spacing--md);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* Con el mapa abierto, el iframe ocupa todo el hueco, sin el relleno inicial. */
+.mtb-mapa--abierto {
+  padding: 0;
+}
+
+/* Iframe embebido de Google Maps: todo el ancho y el alto mínimo del hueco. */
+.mtb-mapa__iframe {
+  width: 100%;
+  min-height: var(--wp--custom--map-min-height);
+  border: 0;
+  display: block;
+}
