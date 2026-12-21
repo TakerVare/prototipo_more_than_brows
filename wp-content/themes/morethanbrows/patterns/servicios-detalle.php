@@ -50,7 +50,7 @@
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://citas.morethanbrows.es/reservar"><?php esc_html_e( 'Reserva este servicio', 'morethanbrows' ); ?></a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://masquecitas.morethanbrows.es/reservar"><?php esc_html_e( 'Reserva este servicio', 'morethanbrows' ); ?></a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -103,7 +103,7 @@
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://citas.morethanbrows.es/reservar"><?php esc_html_e( 'Reserva este servicio', 'morethanbrows' ); ?></a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://masquecitas.morethanbrows.es/reservar"><?php esc_html_e( 'Reserva este servicio', 'morethanbrows' ); ?></a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -156,7 +156,7 @@
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://citas.morethanbrows.es/reservar"><?php esc_html_e( 'Reserva este servicio', 'morethanbrows' ); ?></a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://masquecitas.morethanbrows.es/reservar"><?php esc_html_e( 'Reserva este servicio', 'morethanbrows' ); ?></a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->

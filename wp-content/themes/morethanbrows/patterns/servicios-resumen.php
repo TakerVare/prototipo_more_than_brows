@@ -7,12 +7,12 @@
 ?>
 <!-- wp:group {"tagName":"section","align":"full","anchor":"servicios","layout":{"type":"constrained"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"}}}} -->
 <section id="servicios" class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)">
-<!-- wp:group {"align":"wide","layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"var:preset|spacing|xl"}}} -->
-<div class="wp-block-group alignwide" style="gap:var(--wp--preset--spacing--xl)">
+<!-- wp:group {"align":"wide","layout":{"type":"default"},"style":{"spacing":{"blockGap":"var:preset|spacing|xl"}}} -->
+<div class="wp-block-group alignwide">
 <!-- wp:group {"layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"},"style":{"spacing":{"blockGap":"var:preset|spacing|md"}}} -->
-<div class="wp-block-group" style="gap:var(--wp--preset--spacing--md)">
+<div class="wp-block-group">
 <!-- wp:group {"layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"var:preset|spacing|sm"}}} -->
-<div class="wp-block-group" style="gap:var(--wp--preset--spacing--sm)">
+<div class="wp-block-group">
 <!-- wp:paragraph {"className":"is-style-antetitulo"} -->
 <p class="is-style-antetitulo"><?php esc_html_e( 'Servicios', 'morethanbrows' ); ?></p>
 <!-- /wp:paragraph -->
@@ -29,7 +29,7 @@
 <!-- wp:group {"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"var(--wp--custom--column--md)"}} -->
 <div class="wp-block-group">
 <!-- wp:group {"className":"mtb-tarjeta","layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"var:preset|spacing|sm","padding":{"top":"var:preset|spacing|lg","right":"var:preset|spacing|lg","bottom":"var:preset|spacing|lg","left":"var:preset|spacing|lg"}}}} -->
-<div class="wp-block-group mtb-tarjeta" style="gap:var(--wp--preset--spacing--sm);padding-top:var(--wp--preset--spacing--lg);padding-right:var(--wp--preset--spacing--lg);padding-bottom:var(--wp--preset--spacing--lg);padding-left:var(--wp--preset--spacing--lg)">
+<div class="wp-block-group mtb-tarjeta" style="padding-top:var(--wp--preset--spacing--lg);padding-right:var(--wp--preset--spacing--lg);padding-bottom:var(--wp--preset--spacing--lg);padding-left:var(--wp--preset--spacing--lg)">
 <!-- wp:paragraph {"fontSize":"small","textColor":"text-muted"} -->
 <p class="has-text-muted-color has-text-color has-small-font-size"><?php esc_html_e( '01', 'morethanbrows' ); ?></p>
 <!-- /wp:paragraph -->
@@ -42,7 +42,7 @@
 </div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"mtb-tarjeta mtb-tarjeta--destacada","backgroundColor":"secondary","layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"var:preset|spacing|sm","padding":{"top":"var:preset|spacing|lg","right":"var:preset|spacing|lg","bottom":"var:preset|spacing|lg","left":"var:preset|spacing|lg"}}}} -->
-<div class="wp-block-group mtb-tarjeta mtb-tarjeta--destacada has-secondary-background-color has-background" style="gap:var(--wp--preset--spacing--sm);padding-top:var(--wp--preset--spacing--lg);padding-right:var(--wp--preset--spacing--lg);padding-bottom:var(--wp--preset--spacing--lg);padding-left:var(--wp--preset--spacing--lg)">
+<div class="wp-block-group mtb-tarjeta mtb-tarjeta--destacada has-secondary-background-color has-background" style="padding-top:var(--wp--preset--spacing--lg);padding-right:var(--wp--preset--spacing--lg);padding-bottom:var(--wp--preset--spacing--lg);padding-left:var(--wp--preset--spacing--lg)">
 <!-- wp:paragraph {"fontSize":"small","textColor":"text-soft"} -->
 <p class="has-text-soft-color has-text-color has-small-font-size"><?php esc_html_e( '02 · El más pedido', 'morethanbrows' ); ?></p>
 <!-- /wp:paragraph -->
@@ -55,7 +55,7 @@
 </div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"mtb-tarjeta","layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"var:preset|spacing|sm","padding":{"top":"var:preset|spacing|lg","right":"var:preset|spacing|lg","bottom":"var:preset|spacing|lg","left":"var:preset|spacing|lg"}}}} -->
-<div class="wp-block-group mtb-tarjeta" style="gap:var(--wp--preset--spacing--sm);padding-top:var(--wp--preset--spacing--lg);padding-right:var(--wp--preset--spacing--lg);padding-bottom:var(--wp--preset--spacing--lg);padding-left:var(--wp--preset--spacing--lg)">
+<div class="wp-block-group mtb-tarjeta" style="padding-top:var(--wp--preset--spacing--lg);padding-right:var(--wp--preset--spacing--lg);padding-bottom:var(--wp--preset--spacing--lg);padding-left:var(--wp--preset--spacing--lg)">
 <!-- wp:paragraph {"fontSize":"small","textColor":"text-muted"} -->
 <p class="has-text-muted-color has-text-color has-small-font-size"><?php esc_html_e( '03', 'morethanbrows' ); ?></p>
 <!-- /wp:paragraph -->

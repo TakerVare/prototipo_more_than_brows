@@ -10,7 +10,7 @@ export const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const TEMA = join(RAIZ, 'wp-content', 'themes', 'morethanbrows');
 
 /** URL de la reserva online (app de ReservArte del centro). */
-export const URL_RESERVA = 'https://citas.morethanbrows.es/reservar';
+export const URL_RESERVA = 'https://masquecitas.morethanbrows.es/reservar';
 /** Perfil de Instagram del centro. */
 export const URL_INSTAGRAM = 'https://www.instagram.com/morethanbrows.zgz/';
 

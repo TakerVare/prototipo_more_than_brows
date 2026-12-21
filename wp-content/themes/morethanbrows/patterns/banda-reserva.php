@@ -30,7 +30,7 @@
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://citas.morethanbrows.es/reservar"><?php esc_html_e( 'Selecciona tu horario', 'morethanbrows' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://masquecitas.morethanbrows.es/reservar"><?php esc_html_e( 'Selecciona tu horario', 'morethanbrows' ); ?></a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->

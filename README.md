@@ -1,7 +1,7 @@
 # Web de More Than Brows
 
 Tema de bloques de WordPress (Gutenberg) de More Than Brows, estudio de diseño de cejas en
-Zaragoza. La reserva de citas es la app ReservArte (`https://citas.morethanbrows.es/reservar`); la
+Zaragoza. La reserva de citas es la app ReservArte (`https://masquecitas.morethanbrows.es/reservar`); la
 web enlaza a ella. Las publicaciones de Instagram se muestran con el plugin **Smash Balloon Social
 Photo Feed** (`instagram-feed`).
 

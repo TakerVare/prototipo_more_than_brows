@@ -6,7 +6,7 @@ coordinas, no propones otras tareas y no esperas ningún OK.
 More Than Brows es un estudio de diseño de cejas en Zaragoza. Este repositorio es su web: un
 **tema de bloques de WordPress** (Full Site Editing, Gutenberg) en `wp-content/themes/morethanbrows/`,
 con WordPress 7.2 y PHP 8.4. La reserva de citas no está aquí: es la app ReservArte, en
-`https://citas.morethanbrows.es/reservar`, y la web solo enlaza a ella. Español en textos,
+`https://masquecitas.morethanbrows.es/reservar`, y la web solo enlaza a ella. Español en textos,
 comentarios y documentación; textos con tuteo, «formal pero cercano».
 
 ## Dónde está cada cosa
