@@ -50,10 +50,17 @@ export function cabeceraPatron(rel) {
   return campos;
 }
 
-/** Marcado de bloques de un fichero, sin la cabecera PHP y con cada `<?php … ?>` cambiado por «PHP». */
+/**
+ * Marcado de bloques de un fichero, sin la cabecera PHP. Los textos traducibles
+ * (`<?php esc_html_e( 'Texto', 'morethanbrows' ); ?>` y sus variantes `esc_attr_e`, `_e`,
+ * `echo esc_html__`…) quedan como su texto en español, tal como se verán; cualquier otro
+ * `<?php … ?>` se cambia por «PHP».
+ */
 export function marcado(rel) {
+  const traducible = /<\?php\s+(?:echo\s+)?(?:esc_html_e|esc_attr_e|_e|esc_html__|esc_attr__|__)\(\s*'((?:[^'\\]|\\.)*)'\s*,\s*'morethanbrows'\s*\)\s*;?\s*\?>/g;
   return leer(rel)
     .replace(/^<\?php\s*\/\*\*[\s\S]*?\*\/\s*\?>\s*/, '')
+    .replace(traducible, (_, texto) => texto.replace(/\\(.)/g, '$1'))
     .replace(/<\?php[\s\S]*?\?>/g, 'PHP');
 }
 
