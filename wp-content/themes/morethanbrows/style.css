@@ -19,6 +19,19 @@ Text Domain: morethanbrows
   min-height: var(--wp--custom--touch);
 }
 
+/* Con la altura mínima, el texto del menú se quedaba arriba: se centra en su zona táctil.
+   Con el bloque delante, para ganar al «display: block» del propio menú de WordPress (solo los
+   enlaces: el botón «Menú» lo muestra u oculta WordPress según el ancho). */
+.wp-block-navigation .wp-block-navigation-item__content {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* El botón «Menú» ya es flex cuando WordPress lo muestra: basta con centrar su texto. */
+.wp-block-navigation__responsive-container-open {
+  align-items: center;
+}
+
 .wp-element-button {
   display: inline-flex;
   align-items: center;
