@@ -12,7 +12,7 @@
 <!-- wp:columns {"verticalAlignment":"center","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|xxl"}}}} -->
 <div class="wp-block-columns are-vertically-aligned-center">
 <!-- wp:column {"verticalAlignment":"center","width":"50%"} -->
-<div class="wp-block-column are-vertically-aligned-center" style="flex-basis: 50%">
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis: 50%">
 <!-- wp:group {"layout":{"type":"flex","orientation":"vertical"}} -->
 <div class="wp-block-group">
 <!-- wp:paragraph {"className":"is-style-antetitulo"} -->
@@ -39,7 +39,7 @@
 </div>
 <!-- /wp:column -->
 <!-- wp:column {"verticalAlignment":"center","width":"50%"} -->
-<div class="wp-block-column are-vertically-aligned-center" style="flex-basis: 50%">
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis: 50%">
 <!-- wp:image {"aspectRatio":"4/5","className":"mtb-foto","scale":"cover"} -->
 <figure class="wp-block-image mtb-foto"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/foto-pendiente.svg' ) ); ?>" alt="<?php esc_attr_e( 'Foto pendiente: el estudio o un diseño de cejas', 'morethanbrows' ); ?>" style="aspect-ratio:4/5;object-fit:cover" /></figure>
 <!-- /wp:image -->
