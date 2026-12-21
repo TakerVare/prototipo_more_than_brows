@@ -1,0 +1,152 @@
+/*
+Theme Name: More Than Brows
+Theme URI: https://morethanbrows.es
+Author: More Than Brows
+Description: Tema de bloques de More Than Brows, estudio de diseño de cejas en Zaragoza.
+Requires at least: 7.0
+Tested up to: 7.2
+Requires PHP: 8.2
+Version: 0.1.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: morethanbrows
+*/
+
+/* Lo que theme.json no cubre. Solo variables: los valores viven en theme.json. */
+
+.wp-element-button,
+.wp-block-navigation-item__content,
+.wp-block-navigation__responsive-container-open {
+	min-height: var(--wp--custom--touch);
+}
+
+.wp-element-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+}
+
+.wp-block-navigation-item__content {
+	display: inline-flex;
+	align-items: center;
+}
+
+.wp-block-navigation a:where(:not(.wp-element-button)) {
+	text-decoration: none;
+}
+
+.wp-block-navigation a:where(:not(.wp-element-button)):hover {
+	text-decoration: underline;
+	text-underline-offset: var(--wp--custom--underline-offset);
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link:hover {
+	background-color: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+}
+
+:where(a, button, summary, .wp-element-button):focus-visible {
+	outline: var(--wp--custom--line) solid var(--wp--preset--color--contrast);
+	outline-offset: var(--wp--custom--focus-offset);
+}
+
+/* Antetítulo: texto pequeño en mayúsculas espaciadas sobre los títulos de sección. */
+.is-style-antetitulo {
+	text-transform: uppercase;
+	letter-spacing: var(--wp--custom--tracking--eyebrow);
+}
+
+.mtb-logo img {
+	height: var(--wp--custom--logo-height);
+	width: auto;
+}
+
+.mtb-logo-invertido img {
+	filter: invert(1);
+}
+
+.mtb-icono img {
+	width: var(--wp--custom--icon);
+	height: var(--wp--custom--icon);
+}
+
+.mtb-foto,
+.mtb-foto img {
+	width: 100%;
+}
+
+.mtb-medida {
+	max-width: var(--wp--custom--measure);
+}
+
+/* Mapa con consentimiento (patrón morethanbrows/mapa y assets/js/mapa.js). */
+.mtb-mapa {
+	min-height: var(--wp--custom--map-min-height);
+	background-color: var(--wp--preset--color--surface);
+	color: var(--wp--preset--color--text-muted);
+	font-size: var(--wp--preset--font-size--small);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--wp--preset--spacing--sm);
+	padding: var(--wp--preset--spacing--md);
+	text-align: center;
+	box-sizing: border-box;
+}
+
+.mtb-mapa--abierto {
+	padding: 0;
+}
+
+.mtb-mapa__iframe {
+	width: 100%;
+	min-height: var(--wp--custom--map-min-height);
+	border: 0;
+}
+
+/* Tarjetas, filas de servicio y valores: bordes finos de la guía. */
+.mtb-tarjeta {
+	border: var(--wp--custom--line) solid var(--wp--preset--color--surface);
+}
+
+.mtb-tarjeta--destacada {
+	border-color: var(--wp--preset--color--primary);
+}
+
+.mtb-valor {
+	border-left: var(--wp--custom--line) solid var(--wp--preset--color--primary);
+	padding-left: var(--wp--preset--spacing--md);
+}
+
+.mtb-servicio + .mtb-servicio,
+.mtb-pie-legal {
+	border-top: var(--wp--custom--line) solid var(--wp--preset--color--text-soft);
+}
+
+.mtb-servicio + .mtb-servicio {
+	border-top-color: var(--wp--preset--color--surface);
+}
+
+.mtb-cabecera {
+	border-bottom: var(--wp--custom--line) solid var(--wp--preset--color--surface);
+}
+
+.mtb-pie-legal a,
+.has-contrast-background-color a:where(:not(.wp-element-button)) {
+	color: inherit;
+}
+
+.wp-block-details {
+	border-bottom: var(--wp--custom--line) solid var(--wp--preset--color--base);
+	padding-block: var(--wp--preset--spacing--sm);
+}
+
+.wp-block-details summary {
+	font-size: var(--wp--preset--font-size--lead);
+	cursor: pointer;
+	min-height: var(--wp--custom--touch);
+	display: flex;
+	align-items: center;
+}
