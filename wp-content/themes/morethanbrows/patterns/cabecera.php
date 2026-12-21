@@ -16,7 +16,7 @@
 <!-- /wp:image -->
 <!-- wp:group {"layout":{"type":"flex","justifyContent":"flex-end","flexWrap":"wrap","verticalAlignment":"center"},"style":{"spacing":{"blockGap":"var:preset|spacing|lg"}}} -->
 <div class="wp-block-group">
-<!-- wp:navigation {"overlayMenu":"mobile","hasIcon":false} -->
+<!-- wp:navigation {"overlayMenu":"mobile","hasIcon":false,"style":{"spacing":{"blockGap":"var:preset|spacing|lg"}}} -->
 <!-- wp:navigation-link {"label":"Servicios","url":"/servicios/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"El método","url":"/el-metodo/","kind":"custom"} /-->
 <!-- wp:navigation-link {"label":"Instagram","url":"/#instagram","kind":"custom"} /-->

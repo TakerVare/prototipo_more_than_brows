@@ -91,7 +91,7 @@ test('las plantillas de página tienen un único h1 y los títulos no saltan niv
 
 test('el enlace de reserva es siempre el de la app', () => {
   for (const f of MARCADO) {
-    for (const m of marcado(f).matchAll(/https?:\/\/citas\.morethanbrows\.es[^"'\s<]*/g)) {
+    for (const m of marcado(f).matchAll(/https?:\/\/[a-z]*citas\.morethanbrows\.es[^"'\s<]*/g)) {
       assert.equal(m[0], URL_RESERVA, `${f}: enlace de reserva distinto`);
     }
   }

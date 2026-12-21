@@ -9,10 +9,10 @@
 <section class="wp-block-group alignfull has-surface-background-color has-background" style="padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)">
 <!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"var:preset|spacing|xxl"}}}} -->
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|xxl","left":"var:preset|spacing|xxl"}}}} -->
 <div class="wp-block-columns">
-<!-- wp:column {"width":"33.33%"} -->
-<div class="wp-block-column" style="flex-basis: 33.33%">
+<!-- wp:column {"width":"37.5%"} -->
+<div class="wp-block-column" style="flex-basis: 37.5%">
 <!-- wp:group {"layout":{"type":"flex","orientation":"vertical"},"style":{"spacing":{"blockGap":"var:preset|spacing|sm"}}} -->
 <div class="wp-block-group">
 <!-- wp:paragraph {"className":"is-style-antetitulo"} -->
@@ -25,8 +25,8 @@
 <!-- /wp:group -->
 </div>
 <!-- /wp:column -->
-<!-- wp:column {"width":"66.66%"} -->
-<div class="wp-block-column" style="flex-basis: 66.66%">
+<!-- wp:column {"width":"62.5%"} -->
+<div class="wp-block-column" style="flex-basis: 62.5%">
 <!-- wp:details -->
 <details class="wp-block-details"><summary><?php esc_html_e( '¿Cómo reservo?', 'morethanbrows' ); ?></summary>
 <!-- wp:paragraph {"textColor":"text-soft"} -->
