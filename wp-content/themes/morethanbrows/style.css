@@ -99,6 +99,29 @@ Text Domain: morethanbrows
   color: inherit;
 }
 
+/* Línea rosa y sangría de cada valor de la portada. */
+.mtb-valor {
+  border-left: var(--wp--custom--line) solid var(--wp--preset--color--primary);
+  padding-left: var(--wp--preset--spacing--md);
+}
+
+/* Iconos de trazo fino de los valores: tamaño de la variable de la guía. */
+.mtb-icono img {
+  width: var(--wp--custom--icon);
+  height: var(--wp--custom--icon);
+}
+
+/* Foto provisional del hero: a todo el ancho de su columna. */
+.mtb-foto,
+.mtb-foto img {
+  width: 100%;
+}
+
+/* Entradilla del hero: medida de lectura de la maqueta. */
+.mtb-medida {
+  max-width: var(--wp--custom--measure);
+}
+
 /* Hueco del mapa (portada y Contacto): no carga nada de Google hasta que se
    pulsa «Ver el mapa». */
 .mtb-mapa {

@@ -139,3 +139,32 @@ test('theme.json: los estilos usan referencias válidas y cada propiedad va en s
   visitar(themeJson().styles ?? {}, 'styles');
   assert.deepEqual(errores, []);
 });
+
+test('cada bloque guarda las clases que WordPress deriva de sus atributos (si no, el editor lo da por no válido)', () => {
+  // Un bloque estático cuyo HTML no coincide con el que generaría el editor se ve bien en la web,
+  // pero el editor lo marca como «contenido inesperado o no válido». Se comprueban las clases que
+  // salen de los atributos más usados; los bloques dinámicos (sin HTML propio) no cuentan.
+  const vertical = { 'core/column': 'is', 'core/columns': 'are' };
+  const esperadas = (b) => {
+    const a = b.attrs ?? {};
+    const c = [];
+    if (a.className) c.push(...a.className.split(/\s+/));
+    if (a.align) c.push(`align${a.align}`);
+    if (a.textColor) c.push(`has-${a.textColor}-color`, 'has-text-color');
+    if (a.backgroundColor) c.push(`has-${a.backgroundColor}-background-color`, 'has-background');
+    if (a.fontSize) c.push(`has-${a.fontSize}-font-size`);
+    if (a.verticalAlignment && vertical[b.blockName]) c.push(`${vertical[b.blockName]}-vertically-aligned-${a.verticalAlignment}`);
+    return c;
+  };
+  const errores = [];
+  for (const f of MARCADO) {
+    for (const b of todos(bloques(f))) {
+      const html = (b.innerHTML ?? '').trim();
+      if (!b.blockName || !html || b.blockName === 'core/navigation') continue;
+      const clases = new Set([...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)));
+      const faltan = esperadas(b).filter((c) => !clases.has(c));
+      if (faltan.length) errores.push(`${f}: ${b.blockName} sin ${faltan.join(', ')}`);
+    }
+  }
+  assert.deepEqual(errores, []);
+});
