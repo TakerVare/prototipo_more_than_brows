@@ -59,7 +59,7 @@ php_lint() {
   while IFS= read -r -d '' f; do
     n=$((n + 1))
     php -l "$f" >/dev/null 2>&1 || { errores=$((errores + 1)); echo "${f#$ROOT/}:"; php -l "$f"; }
-  done < <(find "$TEMA" -name '*.php' -print0)
+  done < <(find "$TEMA" "$ROOT/wp-content/mu-plugins" -name '*.php' -print0)
   echo "$n fichero(s) PHP, $errores con errores"
   (( errores == 0 ))
 }

@@ -28,5 +28,24 @@ for ruta in / /servicios/ /el-metodo/ /contacto/ /aviso-legal/ /privacidad/ /coo
   fi
   rm -f "$cuerpo"
 done
-(( fallos == 0 )) || { echo "RENDER: FALLO · $fallos página(s)"; exit 1; }
+# Seguridad (wp-content/mu-plugins): no se enseña el usuario y se frena a quien prueba contraseñas.
+espero() { # espero <qué> <esperado> <lo que hay>
+  if [[ "$2" == "$3" ]]; then echo "OK     $1"; else echo "FALLO  $1 → $3 (esperado $2)"; fallos=$((fallos + 1)); fi
+}
+codigo() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
+entrar() { # entrar <contraseña> → 302 si entra
+  codigo -b 'wordpress_test_cookie=WP%20Cookie%20check' --data-urlencode log=admin --data-urlencode "pwd=$1" -d testcookie=1 "$URL/wp-login.php"
+}
+espero 'la página de autor no existe' 404 "$(codigo "$URL/?author=1")"
+espero 'ni redirige a la que lleva el usuario' '' "$(curl -s -o /dev/null -w '%{redirect_url}' "$URL/?author=1")"
+espero 'la API no da los usuarios' '404 404' "$(codigo "$URL/wp-json/wp/v2/users") $(codigo "$URL/wp-json/wp/v2/users/1")"
+espero 'xmlrpc no admite contraseñas' 1 "$(curl -s -H 'Content-Type: text/xml' --data "<methodCall><methodName>wp.getUsersBlogs</methodName><params><param><value>admin</value></param><param><value>$WP_ADMIN_PASSWORD</value></param></params></methodCall>" "$URL/xmlrpc.php" | grep -c '<int>405</int>')"
+espero 'con la contraseña buena se entra' 302 "$(entrar "$WP_ADMIN_PASSWORD")"
+for _ in 1 2 3 4; do entrar mala >/dev/null; done
+espero 'tras cuatro fallos todavía se entra' 302 "$(entrar "$WP_ADMIN_PASSWORD")"
+for _ in 1 2 3 4 5; do entrar mala >/dev/null; done
+espero 'tras cinco, ni con la buena' 200 "$(entrar "$WP_ADMIN_PASSWORD")"
+aviso() { curl -s -d "log=$1&pwd=mala" "$URL/wp-login.php" | grep -o 'id="login_error">[^<]*'; }
+espero 'el mensaje es el mismo exista o no el usuario' "$(aviso nadie)" "$(aviso admin)"
+(( fallos == 0 )) || { echo "RENDER: FALLO · $fallos comprobación(es)"; exit 1; }
 echo "RENDER: OK"

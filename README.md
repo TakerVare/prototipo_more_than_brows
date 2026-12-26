@@ -37,6 +37,10 @@ Política de privacidad y Política de cookies.
 cada página sale completa. Fusionar no publica. El servidor es una instancia de Lightsail (París) y
 hace falta su clave SSH.
 
+Con el tema van la seguridad de WordPress (`wp-content/mu-plugins/`: cinco intentos de entrada y a esperar
+15 minutos, el usuario oculto y los complementos al día solos) y la de Apache (`servidor/seguridad.conf`).
+Si alguien del centro se queda fuera por fallar la contraseña, basta con esperar.
+
 Los botones de reserva muestran «Funcionalidad en construcción» (`assets/js/reserva.js`) hasta que la
 aplicación de reservas esté en producción.
 
