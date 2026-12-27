@@ -28,6 +28,20 @@ for ruta in / /servicios/ /el-metodo/ /contacto/ /aviso-legal/ /privacidad/ /coo
   fi
   rm -f "$cuerpo"
 done
+# El contenido vive en cada página (scripts/llenar-paginas.php) y publicar no pisa lo que se haya escrito.
+wp() { docker compose run --rm -T wpcli wp "$@" 2>/dev/null; }
+for ruta in / /servicios/ /el-metodo/ /contacto/; do
+  html="$(curl -s "$URL$ruta")"
+  secciones="$(grep -o '<section' <<<"$html" | wc -l)"
+  if [[ "$(grep -o '<h1' <<<"$html" | wc -l)" == 1 && "$secciones" -gt 0 ]]; then echo "OK     $ruta: un h1 y $secciones secciones"
+  else echo "FALLO  $ruta: sin su contenido"; fallos=$((fallos + 1)); fi
+done
+servicios="$(wp post list --post_type=page --name=servicios --field=ID --format=ids)"
+wp post update "$servicios" --post_content='<!-- wp:paragraph --><p>Escrito por el centro</p><!-- /wp:paragraph -->' >/dev/null
+wp eval-file - < scripts/llenar-paginas.php >/dev/null
+html="$(curl -s "$URL/servicios/")"   # antes que grep -q: al cortar la tubería, curl daría error
+if grep -q 'Escrito por el centro' <<<"$html" && ! grep -q '<section' <<<"$html"; then echo 'OK     lo escrito en una página no se pisa'
+else echo 'FALLO  se ha pisado lo escrito en Servicios'; fallos=$((fallos + 1)); fi
 # Seguridad (wp-content/mu-plugins): no se enseña el usuario y se frena a quien prueba contraseñas.
 espero() { # espero <qué> <esperado> <lo que hay>
   if [[ "$2" == "$3" ]]; then echo "OK     $1"; else echo "FALLO  $1 → $3 (esperado $2)"; fallos=$((fallos + 1)); fi

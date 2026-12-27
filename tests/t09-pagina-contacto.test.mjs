@@ -2,16 +2,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  URL_INSTAGRAM, URL_RESERVA, bloques, deTipo, enlaces, expandir, ficheroDePatron, partesIncluidas,
+  URL_INSTAGRAM, URL_RESERVA, bloques, deTipo, enlaces, expandir, ficheroDePatron,
   patronesIncluidos, texto, titulos,
 } from './lib/tema.mjs';
 
-test('la plantilla page-contacto: cabecera, main con sus tres secciones en orden y pie (sin banda de reserva)', () => {
-  const b = bloques('templates/page-contacto.html');
-  assert.deepEqual(partesIncluidas(b), ['header', 'footer']);
-  const main = deTipo(b, 'core/group').filter((g) => g.attrs.tagName === 'main');
-  assert.equal(main.length, 1);
-  assert.deepEqual(patronesIncluidos(main[0].innerBlocks), [
+test('la página Contacto: sus tres secciones, en orden (sin banda de reserva)', () => {
+  assert.deepEqual(patronesIncluidos(bloques('patterns/pagina-contacto.php')), [
     'morethanbrows/contacto-cabecera',
     'morethanbrows/contacto-datos',
     'morethanbrows/contacto-tarjetas',
@@ -59,7 +55,7 @@ test('formas de contactar: tres tarjetas enlazadas (llamar, Instagram y reservar
 });
 
 test('la página completa: un h1, títulos sin saltos y sin la banda de reserva', () => {
-  const b = expandir('templates/page-contacto.html');
+  const b = expandir('patterns/pagina-contacto.php');
   const t = titulos(b);
   assert.equal(t.filter((x) => x.nivel === 1).length, 1);
   assert.ok(!t.some((x) => x.texto === 'Reserva tu cita en un minuto'));

@@ -4,8 +4,10 @@
 # Uso: bash scripts/publicar.sh
 #   MTB_REF         qué se publica (por defecto origin/develop)
 #   MTB_CLAVE_SSH   clave de la instancia (por defecto ~/.ssh/lightsail-mtb-paris.pem)
-# Vacía la caché de patrones de WordPress: sin eso, los patrones nuevos no aparecen y la página sale
-# a medias aunque responda 200. La versión anterior queda en /var/tmp/morethanbrows.anterior.
+# Vacía la caché de patrones de WordPress: sin eso, los patrones nuevos no aparecen. La versión
+# anterior queda en /var/tmp/morethanbrows.anterior.
+# El contenido de las páginas es de WordPress: publicar no lo cambia. Solo llena la que esté vacía
+# (scripts/llenar-paginas.php).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -16,7 +18,7 @@ SSH=(ssh -i "${MTB_CLAVE_SSH:-$HOME/.ssh/lightsail-mtb-paris.pem}" admin@13.39.2
 
 git fetch -q origin
 echo "Publico $(git log -1 --format='%h %s' "$REF")"
-git archive "$REF" wp-content/themes/morethanbrows wp-content/mu-plugins servidor | gzip | "${SSH[@]}" '
+git archive "$REF" wp-content/themes/morethanbrows wp-content/mu-plugins servidor scripts/llenar-paginas.php | gzip | "${SSH[@]}" '
   set -e
   D=/var/www/html/wp-content/themes; T=$(mktemp -d); trap "rm -rf $T" EXIT
   tar -xzf - -C "$T"; test -f "$T/wp-content/themes/morethanbrows/style.css"
@@ -41,17 +43,16 @@ git archive "$REF" wp-content/themes/morethanbrows wp-content/mu-plugins servido
   fi
   W() { sudo -u www-data wp --path=/var/www/html "$@"; }
   W eval "wp_get_theme()->delete_pattern_cache();"
+  W eval-file - < "$T/scripts/llenar-paginas.php"
   W cache flush >/dev/null'
 
-# Cada página debe traer su h1 y tantas secciones como patrones tiene su plantilla.
+# Cada página debe traer su h1 y su contenido. Cuántas secciones, lo decide quien la edite.
 fallos=0
-for par in :front-page servicios/:page-servicios el-metodo/:page-el-metodo contacto/:page-contacto; do
-  ruta="${par%%:*}"; plantilla="${par##*:}"
+for ruta in '' servicios/ el-metodo/ contacto/; do
   html="$(curl -fsS "$WEB/$ruta")"
   h1="$(grep -o '<h1' <<<"$html" | wc -l)"; hay="$(grep -o '<section' <<<"$html" | wc -l)"
-  quiero="$(git show "$REF:wp-content/themes/morethanbrows/templates/$plantilla.html" | grep -c 'wp:pattern')"
-  if [[ "$h1" == 1 && "$hay" == "$quiero" ]]; then echo "OK     /$ruta ($hay secciones)"
-  else echo "FALLO  /$ruta: $h1 h1 y $hay secciones de $quiero"; fallos=1; fi
+  if [[ "$h1" == 1 && "$hay" -gt 0 ]]; then echo "OK     /$ruta ($hay secciones)"
+  else echo "FALLO  /$ruta: $h1 h1 y $hay secciones"; fallos=1; fi
 done
 # Lo que no se enseña ni se abre. Las rutas, con el código que deben dar.
 for par in '?author=1:404' 'wp-json/wp/v2/users:404' 'xmlrpc.php:403' 'readme.html:403' 'wp-content/uploads/:403' 'wp-login.php:200'; do

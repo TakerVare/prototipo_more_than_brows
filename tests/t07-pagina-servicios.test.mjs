@@ -2,16 +2,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  URL_RESERVA, bloques, deTipo, expandir, ficheroDePatron, partesIncluidas, patronesIncluidos, texto,
+  URL_RESERVA, bloques, deTipo, expandir, ficheroDePatron, patronesIncluidos, texto,
   titulos,
 } from './lib/tema.mjs';
 
-test('la plantilla page-servicios: cabecera, main con sus cuatro secciones en orden y pie', () => {
-  const b = bloques('templates/page-servicios.html');
-  assert.deepEqual(partesIncluidas(b), ['header', 'footer']);
-  const main = deTipo(b, 'core/group').filter((g) => g.attrs.tagName === 'main');
-  assert.equal(main.length, 1);
-  assert.deepEqual(patronesIncluidos(main[0].innerBlocks), [
+test('la página Servicios: sus cuatro secciones, en orden', () => {
+  assert.deepEqual(patronesIncluidos(bloques('patterns/pagina-servicios.php')), [
     'morethanbrows/servicios-cabecera',
     'morethanbrows/servicios-detalle',
     'morethanbrows/preguntas',
@@ -76,7 +72,7 @@ test('preguntas: fondo gris, h2 «Antes de tu cita» y tres desplegables nativos
 });
 
 test('la página completa tiene un solo h1 y no hay más secciones que las del diseño', () => {
-  const t = titulos(expandir('templates/page-servicios.html'));
+  const t = titulos(expandir('patterns/pagina-servicios.php'));
   assert.equal(t[0].texto, 'Cada ceja, un diseño propio');
   assert.deepEqual(t.filter((x) => x.nivel === 2).map((x) => x.texto), [
     'Consulta inicial', 'Diseño de cejas personalizado', 'Mantenimiento mensual', 'Antes de tu cita',

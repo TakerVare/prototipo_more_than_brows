@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  URL_INSTAGRAM, URL_RESERVA, bloques, deTipo, enlaces, expandir, ficheroDePatron, partesIncluidas,
+  URL_INSTAGRAM, URL_RESERVA, bloques, deTipo, enlaces, expandir, ficheroDePatron,
   patronesIncluidos, texto, titulos,
 } from './lib/tema.mjs';
 
@@ -53,12 +53,8 @@ test('contacto: ancla #contacto, h2, los cuatro datos del centro y el patrón de
   assert.deepEqual(patronesIncluidos(b), ['morethanbrows/mapa']);
 });
 
-test('portada: cabecera, main con las siete secciones en el orden del diseño y pie', () => {
-  const b = bloques('templates/front-page.html');
-  assert.deepEqual(partesIncluidas(b), ['header', 'footer']);
-  const main = deTipo(b, 'core/group').filter((g) => g.attrs.tagName === 'main');
-  assert.equal(main.length, 1);
-  assert.deepEqual(patronesIncluidos(main[0].innerBlocks), [
+test('portada: las siete secciones, en el orden del diseño', () => {
+  assert.deepEqual(patronesIncluidos(bloques('patterns/pagina-inicio.php')), [
     'morethanbrows/inicio-hero',
     'morethanbrows/valores',
     'morethanbrows/servicios-resumen',
@@ -70,13 +66,14 @@ test('portada: cabecera, main con las siete secciones en el orden del diseño y 
 });
 
 test('portada: las anclas del menú (#instagram) y de las secciones existen una sola vez', () => {
-  const html = deTipo(expandir('templates/front-page.html'), 'core/group').map((g) => g.innerHTML).join('\n');
+  const html = deTipo(expandir('patterns/pagina-inicio.php'), 'core/group').map((g) => g.innerHTML).join('\n');
   for (const id of ['servicios', 'metodo', 'instagram', 'reserva', 'contacto']) {
     assert.equal([...html.matchAll(new RegExp(`id="${id}"`, 'g'))].length, 1, `ancla #${id}`);
   }
 });
 
 test('portada: el texto de reserva lleva siempre a la app y hay al menos tres llamadas a reservar', () => {
-  const e = enlaces(expandir('templates/front-page.html'));
+  // Con la cabecera y el pie, que pone la plantilla.
+  const e = enlaces(['parts/header.html', 'patterns/pagina-inicio.php', 'parts/footer.html'].flatMap((f) => expandir(f)));
   assert.ok(e.filter((x) => x === URL_RESERVA).length >= 3);
 });

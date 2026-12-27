@@ -24,6 +24,16 @@ function morethanbrows_estilos() {
 add_action( 'wp_enqueue_scripts', 'morethanbrows_estilos' );
 
 /**
+ * Lleva la misma hoja al editor: una página se ve al editarla como en la web.
+ *
+ * @return void
+ */
+function morethanbrows_estilos_editor() {
+	add_editor_style( 'style.css' );
+}
+add_action( 'after_setup_theme', 'morethanbrows_estilos_editor' );
+
+/**
  * Registra el script del mapa, diferido, y solo lo encola en la portada y en la página
  * de Contacto: son las únicas dos vistas que muestran el mapa.
  *

@@ -2,15 +2,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  bloques, deTipo, expandir, ficheroDePatron, partesIncluidas, patronesIncluidos, texto, titulos,
+  bloques, deTipo, expandir, ficheroDePatron, patronesIncluidos, texto, titulos,
 } from './lib/tema.mjs';
 
-test('la plantilla page-el-metodo: cabecera, main con sus cuatro secciones en orden y pie', () => {
-  const b = bloques('templates/page-el-metodo.html');
-  assert.deepEqual(partesIncluidas(b), ['header', 'footer']);
-  const main = deTipo(b, 'core/group').filter((g) => g.attrs.tagName === 'main');
-  assert.equal(main.length, 1);
-  assert.deepEqual(patronesIncluidos(main[0].innerBlocks), [
+test('la página El método: sus cuatro secciones, en orden', () => {
+  assert.deepEqual(patronesIncluidos(bloques('patterns/pagina-el-metodo.php')), [
     'morethanbrows/metodo-cabecera',
     'morethanbrows/metodo-pasos',
     'morethanbrows/valores',
@@ -55,12 +51,12 @@ test('pasos: tres filas a dos columnas con foto, número, h2 y texto, alternando
 });
 
 test('sin la sección «Quién está detrás» (decisión de Guillermo)', () => {
-  const t = texto(expandir('templates/page-el-metodo.html'));
+  const t = texto(expandir('patterns/pagina-el-metodo.php'));
   assert.doesNotMatch(t, /Quién está detrás/i);
 });
 
 test('la página completa: un h1, los pasos, los valores y la reserva, sin saltos de nivel', () => {
-  const t = titulos(expandir('templates/page-el-metodo.html'));
+  const t = titulos(expandir('patterns/pagina-el-metodo.php'));
   assert.equal(t.filter((x) => x.nivel === 1).length, 1);
   assert.deepEqual(t.filter((x) => x.nivel === 2).map((x) => x.texto), [
     'Escuchamos', 'Medimos y diseñamos', 'Cuidamos el resultado',
