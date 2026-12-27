@@ -37,8 +37,8 @@ if [[ "${SIN_PLUGIN:-0}" != 1 ]]; then
   wp plugin activate instagram-feed >/dev/null
 fi
 
-# Páginas: slug|título. El contenido sale de las plantillas del tema (page-<slug>.html); las
-# legales usan page.html y su texto se pega desde el escritorio cuando esté validado.
+# Páginas: slug|título. El contenido inicial lo pone llenar-paginas.php; el texto de las legales se
+# pega desde el escritorio cuando esté validado.
 pagina() {
   local slug="$1" titulo="$2" id
   id="$(wp post list --post_type=page --name="$slug" --field=ID --format=ids)"
@@ -55,5 +55,6 @@ pagina privacidad 'Política de privacidad' >/dev/null
 pagina cookies 'Política de cookies' >/dev/null
 wp option update show_on_front page >/dev/null
 wp option update page_on_front "$INICIO" >/dev/null
+wp eval-file - < scripts/llenar-paginas.php
 
 echo "WordPress listo en $URL (admin: usuario «admin», clave en .env)"

@@ -19,7 +19,8 @@ comentarios y documentación; textos con tuteo, «formal pero cercano».
     paleta, tipografía, espaciado, `custom` y estilos), `functions.php`.
   - `templates/*.html` (plantillas: `front-page`, `page`, `page-<slug>`, `index`, `404`),
     `parts/*.html` (`header`, `footer`) y `patterns/*.php` (patrones con cabecera `Title`, `Slug`
-    `morethanbrows/<nombre>`, `Categories`).
+    `morethanbrows/<nombre>`, `Categories`). Las plantillas de página solo enseñan el contenido, que se
+    edita en WordPress; `patterns/pagina-*.php` es el inicial (`scripts/llenar-paginas.php`).
   - `assets/images/` (logo y fotos provisionales), `assets/icons/` y `assets/js/`.
 - `tests/*.test.mjs`: tests de aceptación (node:test) que leen los ficheros del tema y analizan
   los bloques con el analizador de Gutenberg; utilidades en `tests/lib/tema.mjs`.

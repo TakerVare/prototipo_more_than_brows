@@ -219,7 +219,7 @@ Text Domain: morethanbrows
 /* Las secciones de cada página van pegadas, sin franjas blancas entre fondos: el aire lo pone el
    relleno de cada una. */
 .wp-site-blocks > *,
-main > section.wp-block-group,
+.wp-block-post-content > section.wp-block-group,
 .wp-block-group.mtb-servicio,
 .wp-block-heading.screen-reader-text + .wp-block-group {
   margin-block: 0;

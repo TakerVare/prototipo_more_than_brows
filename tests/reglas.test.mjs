@@ -5,14 +5,16 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   URL_RESERVA, bloques, cabeceraPatron, deTipo, existe, expandir, ficheroDePatron, ficheros, leer,
-  marcado, themeJson, titulos, todos,
+  marcado, partesIncluidas, patronesIncluidos, themeJson, titulos, todos,
 } from './lib/tema.mjs';
 
 const MARCADO = [...ficheros('templates'), ...ficheros('parts'), ...ficheros('patterns')]
   .filter((f) => /\.(html|php)$/.test(f));
 const PATRONES = ficheros('patterns').filter((f) => f.endsWith('.php'));
-// Plantillas de página completa: tienen un único h1 (la portada y las de página por slug).
-const PAGINAS = ficheros('templates').filter((f) => /^templates\/(front-page|page-[\w-]+)\.html$/.test(f));
+// El contenido inicial de cada página, que después se edita en WordPress (scripts/llenar-paginas.php).
+const PAGINAS = PATRONES.filter((f) => /^patterns\/pagina-[\w-]+\.php$/.test(f));
+// Las plantillas que lo enseñan: la portada y las de página por slug.
+const PLANTILLAS = ficheros('templates').filter((f) => /^templates\/(front-page|page-[\w-]+)\.html$/.test(f));
 
 test('el marcado de bloques abre y cierra cada bloque, con atributos JSON válidos', () => {
   for (const f of MARCADO) {
@@ -78,7 +80,30 @@ test('cada imagen lleva alt (vacío si es decorativa)', () => {
   }
 });
 
-test('las plantillas de página tienen un único h1 y los títulos no saltan niveles', () => {
+test('las plantillas de página solo ponen cabecera y pie: lo demás se edita en Páginas', () => {
+  assert.equal(PLANTILLAS.length, 4);
+  for (const f of PLANTILLAS) {
+    const b = bloques(f);
+    assert.deepEqual(partesIncluidas(b), ['header', 'footer'], f);
+    const main = deTipo(b, 'core/group').filter((g) => g.attrs.tagName === 'main');
+    assert.equal(main.length, 1, f);
+    assert.deepEqual(main[0].innerBlocks.map((x) => x.blockName), ['core/post-content'], f);
+    // Con el ancho del tema: sin él, las secciones no llegan a los bordes.
+    assert.equal(main[0].innerBlocks[0].attrs.layout?.type, 'constrained', f);
+    assert.deepEqual(patronesIncluidos(b), [], `${f}: un patrón en la plantilla no se puede editar en Páginas`);
+  }
+});
+
+test('el contenido inicial son solo secciones, y no se ofrece como patrón', () => {
+  assert.deepEqual(PAGINAS.map((f) => f.match(/pagina-([\w-]+)/)[1]), ['contacto', 'el-metodo', 'inicio', 'servicios']);
+  for (const f of PAGINAS) {
+    assert.equal(cabeceraPatron(f).Inserter, 'no', f);
+    for (const b of bloques(f)) assert.equal(b.blockName, 'core/pattern', f);
+    for (const b of expandir(f)) assert.equal(b.attrs.tagName, 'section', f);
+  }
+});
+
+test('las páginas tienen un único h1 y los títulos no saltan niveles', () => {
   for (const f of PAGINAS) {
     const t = titulos(expandir(f));
     assert.equal(t.filter((x) => x.nivel === 1).length, 1, `${f}: debe tener un único h1 (${JSON.stringify(t)})`);

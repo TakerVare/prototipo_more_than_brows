@@ -31,6 +31,16 @@ Crea `.env` (sin versionar) con claves aleatorias, instala WordPress 7.2, activa
 Smash Balloon y crea las páginas: Inicio (portada), Servicios, El método, Contacto, Aviso legal,
 Política de privacidad y Política de cookies.
 
+## Editar el contenido
+
+Los textos y las fotos de Inicio, Servicios, El método y Contacto, y los de las páginas legales, se cambian en
+WordPress, en **Páginas**. La cabecera y el pie, comunes a todas, en Apariencia → Editor. Lo que se cambie ahí no
+vuelve al repositorio, y publicar no lo pisa.
+
+En el repositorio está el diseño (`theme.json`, `style.css`) y el contenido inicial: `patterns/pagina-*.php` junta las
+secciones de cada página y `scripts/llenar-paginas.php` lo pone en las que estén vacías. Cambiar el texto de un patrón
+no cambia las páginas que ya lo tienen.
+
 ## Publicar
 
 `bash scripts/publicar.sh` sube a https://morethanbrows.es el tema de `origin/develop` y comprueba que
