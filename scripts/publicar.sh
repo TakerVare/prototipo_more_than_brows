@@ -46,13 +46,22 @@ git archive "$REF" wp-content/themes/morethanbrows wp-content/mu-plugins servido
   W eval-file - < "$T/scripts/llenar-paginas.php"
   W cache flush >/dev/null'
 
-# Cada página debe traer su h1 y su contenido. Cuántas secciones, lo decide quien la edite.
+# Cada página debe traer su h1, su contenido y sus imágenes. Cuántas secciones, lo decide quien la edite.
 fallos=0
 for ruta in '' servicios/ el-metodo/ contacto/; do
   html="$(curl -fsS "$WEB/$ruta")"
   h1="$(grep -o '<h1' <<<"$html" | wc -l)"; hay="$(grep -o '<section' <<<"$html" | wc -l)"
   if [[ "$h1" == 1 && "$hay" -gt 0 ]]; then echo "OK     /$ruta ($hay secciones)"
   else echo "FALLO  /$ruta: $h1 h1 y $hay secciones"; fallos=1; fi
+  malas=0; vistas=0
+  while read -r img; do
+    vistas=$((vistas + 1))
+    case "$img" in
+      "$WEB"/*) curl -fsS -o /dev/null "$img" 2>/dev/null || { echo "FALLO  /$ruta: no carga $img"; malas=1; } ;;
+      http://*) echo "FALLO  /$ruta: imagen con otra dirección, $img"; malas=1 ;;
+    esac
+  done < <(grep -oE '<img[^>]* src="[^"]+"' <<<"$html" | sed 's/.* src="//; s/"$//' | sort -u)
+  if [[ "$malas" == 0 ]]; then echo "OK     /$ruta ($vistas imágenes)"; else fallos=1; fi
 done
 # Lo que no se enseña ni se abre. Las rutas, con el código que deben dar.
 for par in '?author=1:404' 'wp-json/wp/v2/users:404' 'xmlrpc.php:403' 'readme.html:403' 'wp-content/uploads/:403' 'wp-login.php:200'; do
