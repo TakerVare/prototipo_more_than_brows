@@ -39,7 +39,8 @@ done
 servicios="$(wp post list --post_type=page --name=servicios --field=ID --format=ids)"
 wp post update "$servicios" --post_content='<!-- wp:paragraph --><p>Escrito por el centro</p><!-- /wp:paragraph -->' >/dev/null
 wp eval-file - < scripts/llenar-paginas.php >/dev/null
-if curl -s "$URL/servicios/" | grep -q 'Escrito por el centro'; then echo 'OK     lo escrito en una página no se pisa'
+html="$(curl -s "$URL/servicios/")"   # antes que grep -q: al cortar la tubería, curl daría error
+if grep -q 'Escrito por el centro' <<<"$html" && ! grep -q '<section' <<<"$html"; then echo 'OK     lo escrito en una página no se pisa'
 else echo 'FALLO  se ha pisado lo escrito en Servicios'; fallos=$((fallos + 1)); fi
 # Seguridad (wp-content/mu-plugins): no se enseña el usuario y se frena a quien prueba contraseñas.
 espero() { # espero <qué> <esperado> <lo que hay>
