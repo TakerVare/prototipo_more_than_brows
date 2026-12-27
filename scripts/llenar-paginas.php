@@ -10,10 +10,11 @@
  * @package morethanbrows
  */
 
-// Con WP-CLI no hay petición: sin esto, las imágenes del tema saldrían con http.
-if ( 'https' === wp_parse_url( home_url(), PHP_URL_SCHEME ) ) {
-	$_SERVER['HTTPS'] = 'on';
-}
+// La dirección de la web, tal como está guardada. En el servidor, wp-config.php la cambia por
+// http://127.0.0.1 cuando se entra por WP-CLI, y con esa se guardarían las imágenes del tema.
+global $wpdb;
+$web   = untrailingslashit( $wpdb->get_var( "SELECT option_value FROM {$wpdb->options} WHERE option_name = 'home'" ) );
+$ahora = array( set_url_scheme( home_url(), 'https' ), set_url_scheme( home_url(), 'http' ) );
 
 /**
  * Deja en cada sección su nombre («Presentación»), que es el que enseña la vista de lista del editor, y quita
@@ -53,6 +54,7 @@ foreach ( array( 'inicio', 'servicios', 'el-metodo', 'contacto' ) as $slug ) {
 		WP_CLI::error( "El tema no trae el patrón «pagina-{$slug}»." );
 	}
 	$contenido = serialize_blocks( $con_nombre( resolve_pattern_blocks( parse_blocks( $patron['content'] ) ) ) );
+	$contenido = str_replace( $ahora, $web, $contenido );
 	if ( str_contains( $contenido, 'wp:pattern' ) ) {
 		WP_CLI::error( "/{$slug}: queda un patrón sin desplegar." );
 	}

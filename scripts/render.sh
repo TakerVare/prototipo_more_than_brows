@@ -42,6 +42,15 @@ wp eval-file - < scripts/llenar-paginas.php >/dev/null
 html="$(curl -s "$URL/servicios/")"   # antes que grep -q: al cortar la tubería, curl daría error
 if grep -q 'Escrito por el centro' <<<"$html" && ! grep -q '<section' <<<"$html"; then echo 'OK     lo escrito en una página no se pisa'
 else echo 'FALLO  se ha pisado lo escrito en Servicios'; fallos=$((fallos + 1)); fi
+# En el servidor, WP-CLI cree que la web es http://127.0.0.1 (wp-config.php de Lightsail): las imágenes tienen
+# que guardarse con la dirección de verdad.
+contacto="$(wp post list --post_type=page --name=contacto --field=ID --format=ids)"
+wp post update "$contacto" --post_content='' >/dev/null
+docker compose run --rm -T -e WORDPRESS_CONFIG_EXTRA="define('WP_HOME','http://127.0.0.1');define('WP_SITEURL','http://127.0.0.1');" \
+  wpcli wp eval-file - < scripts/llenar-paginas.php >/dev/null 2>&1
+html="$(wp post get "$contacto" --field=post_content)"
+if grep -q "src=\"$URL/wp-content/themes/" <<<"$html" && ! grep -q '127\.0\.0\.1' <<<"$html"; then echo 'OK     las imágenes se guardan con la dirección de la web'
+else echo 'FALLO  las imágenes de Contacto no llevan la dirección de la web'; fallos=$((fallos + 1)); fi
 # Seguridad (wp-content/mu-plugins): no se enseña el usuario y se frena a quien prueba contraseñas.
 espero() { # espero <qué> <esperado> <lo que hay>
   if [[ "$2" == "$3" ]]; then echo "OK     $1"; else echo "FALLO  $1 → $3 (esperado $2)"; fallos=$((fallos + 1)); fi
