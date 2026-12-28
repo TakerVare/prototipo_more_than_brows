@@ -103,3 +103,19 @@ function morethanbrows_registrar() {
 	register_block_pattern_category( 'morethanbrows', array( 'label' => __( 'More Than Brows', 'morethanbrows' ) ) );
 }
 add_action( 'init', 'morethanbrows_registrar' );
+
+/**
+ * Mientras no haya fotos que enseñar (el plugin de Instagram no tiene ninguna cuenta conectada, o su
+ * feed no existe), la sección muestra los seis cuadros del diseño en vez del aviso del plugin o un
+ * hueco. Al conectar la cuenta salen solas las publicaciones, con la misma cuadrícula (style.css).
+ *
+ * @param string $contenido Lo que pinta el bloque del plugin.
+ * @return string
+ */
+function morethanbrows_instagram_sin_fotos( $contenido ) {
+	if ( str_contains( $contenido, 'id="sb_instagram"' ) ) {
+		return $contenido;
+	}
+	return '<div class="mtb-instagram" aria-hidden="true">' . str_repeat( '<span class="mtb-instagram__hueco"></span>', 6 ) . '</div>';
+}
+add_filter( 'render_block_smashballoon/instagram-feed', 'morethanbrows_instagram_sin_fotos' );

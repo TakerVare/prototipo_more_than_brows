@@ -6,7 +6,7 @@ Description: Tema de bloques de la web de More Than Brows, estudio de diseño de
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.2
-Version: 1.0.0
+Version: 1.0.1
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: morethanbrows
@@ -335,6 +335,70 @@ Text Domain: morethanbrows
 
 .mtb-mapa__aviso {
   margin: 0;
+}
+
+/* Las seis últimas publicaciones de Instagram, cuadradas y en una fila (dos por fila en el móvil). Manda el
+   diseño y no los ajustes del plugin: de ahí los «!important», que ganan a los estilos que escribe en cada
+   elemento. Los huecos salen mientras no haya cuenta conectada (functions.php). */
+.mtb-instagram,
+#instagram #sb_instagram #sbi_images {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(var(--wp--custom--column--xs), 1fr)) !important;
+  gap: var(--wp--preset--spacing--xs) !important;
+  padding: 0 !important;
+}
+
+#instagram #sb_instagram {
+  width: 100% !important;
+  height: auto !important;
+  margin-block-start: var(--wp--preset--spacing--lg) !important;
+  padding: 0 !important;
+}
+
+#instagram #sb_instagram .sbi_item {
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+}
+
+.mtb-instagram__hueco,
+#instagram #sb_instagram .sbi_photo {
+  aspect-ratio: 1;
+  height: auto !important;
+}
+
+#instagram #sb_instagram .sbi_photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Sin la cabecera ni los botones del plugin, y nunca más de seis: el enlace al perfil ya está arriba. */
+#instagram #sb_instagram .sb_instagram_header,
+#instagram #sb_instagram #sbi_load,
+#instagram #sb_instagram .sbi_item:nth-child(n + 7) {
+  display: none !important;
+}
+
+.mtb-instagram__hueco {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--wp--preset--color--surface);
+  color: var(--wp--preset--color--text-muted);
+}
+
+.mtb-instagram__hueco:nth-child(odd) {
+  background-color: var(--wp--preset--color--secondary);
+}
+
+.mtb-instagram__hueco::before {
+  content: '';
+  width: var(--wp--custom--icon);
+  height: var(--wp--custom--icon);
+  background-color: currentColor;
+  -webkit-mask: url('assets/icons/instagram.svg') center / contain no-repeat;
+  mask: url('assets/icons/instagram.svg') center / contain no-repeat;
 }
 
 /* Botón de la banda de reserva: más grande y con borde, para que destaque sobre el rosa. */
