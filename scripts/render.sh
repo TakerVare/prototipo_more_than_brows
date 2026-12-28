@@ -51,6 +51,10 @@ docker compose run --rm -T -e WORDPRESS_CONFIG_EXTRA="define('WP_HOME','http://1
 html="$(wp post get "$contacto" --field=post_content)"
 if grep -q "src=\"$URL/wp-content/themes/" <<<"$html" && ! grep -q '127\.0\.0\.1' <<<"$html"; then echo 'OK     las imágenes se guardan con la dirección de la web'
 else echo 'FALLO  las imágenes de Contacto no llevan la dirección de la web'; fallos=$((fallos + 1)); fi
+# Sin cuenta de Instagram conectada salen los seis cuadros del diseño, y no el aviso del plugin.
+html="$(curl -s "$URL/")"
+if [[ "$(grep -o 'class="mtb-instagram__hueco"' <<<"$html" | wc -l)" == 6 ]] && ! grep -q 'sbi_mod_error' <<<"$html"; then echo 'OK     Instagram sin cuenta: los seis cuadros del diseño'
+else echo 'FALLO  Instagram sin cuenta: no salen los seis cuadros'; fallos=$((fallos + 1)); fi
 # Seguridad (wp-content/mu-plugins): no se enseña el usuario y se frena a quien prueba contraseñas.
 espero() { # espero <qué> <esperado> <lo que hay>
   if [[ "$2" == "$3" ]]; then echo "OK     $1"; else echo "FALLO  $1 → $3 (esperado $2)"; fallos=$((fallos + 1)); fi

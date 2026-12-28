@@ -60,12 +60,14 @@ El tema muestra el feed con el bloque del plugin (`smashballoon/instagram-feed`,
 prepararlo una vez en el escritorio de WordPress, con la cuenta de More Than Brows:
 
 1. «Instagram Feed» → «All Feeds» → «Add New»: conectar la cuenta @morethanbrows.zgz (crea el feed 1).
-2. En el personalizador del feed: 6 publicaciones, 6 columnas (3 en móvil), sin cabecera, sin
-   botón «Load More» ni «Follow».
-3. «Settings» → «Advanced» → «GDPR»: «Yes». Así las imágenes se sirven desde la propia web y no se
+2. «Settings» → «Advanced» → «GDPR»: «Yes». Así las imágenes se sirven desde la propia web y no se
    cargan de Instagram sin consentimiento.
 
-Sin feed conectado, la sección enseña solo el título y el botón al perfil.
+El aspecto lo pone el tema (`style.css`), con los ajustes que tenga el plugin: seis publicaciones
+cuadradas en una fila (dos por fila en el móvil), sin su cabecera ni sus botones. El feed tiene que
+traer al menos seis.
+
+Sin cuenta conectada, la sección enseña los seis cuadros del diseño en lugar de las fotos.
 
 ## Licencia
 
